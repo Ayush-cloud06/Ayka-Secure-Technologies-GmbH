@@ -42,7 +42,7 @@ if [ "$MODE" = plan ]; then
   tar -C "$WL" --exclude=.terraform --exclude='terraform.tfstate*' --exclude='*.tfvars' \
     --exclude='*.tfvars.json' --exclude='*_override.tf' --exclude='tfplan.binary' -cf - . | tar -C "$PLAN_DIR" -xf -
   printf 'terraform {\n  backend "local" {\n    path = "%s/plan-only.tfstate"\n  }\n}\n' "$WORK" > "$PLAN_DIR/ci_backend_override.tf"
-  export TF_PLUGIN_CACHE_DIR="${TF_PLUGIN_CACHE_DIR:-$PWD/.tools/tf-plugin-cache}"; mkdir -p "$TF_PLUGIN_CACHE_DIR"
+  export TF_PLUGIN_CACHE_DIR="${TF_PLUGIN_CACHE_DIR:-$HOME/.terraform.d/plugin-cache}"; mkdir -p "$TF_PLUGIN_CACHE_DIR"
   terraform -chdir="$PLAN_DIR" init -input=false > "$WORK/init.log" 2>&1 || { tail -20 "$WORK/init.log"; exit 3; }
   mockenv terraform -chdir="$PLAN_DIR" plan -input=false -refresh=false -lock=false -no-color -out=tfplan.binary | grep -E '^Plan:' || exit 3
   terraform -chdir="$PLAN_DIR" show -json tfplan.binary > output/tfplan.json && mv "$PLAN_DIR/tfplan.binary" output/tfplan.binary
