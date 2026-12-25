@@ -143,9 +143,28 @@ Check status is read from the head commit of each pull request (`statusCheckRoll
 Open until the owner does them; nobody writes these on the owner's behalf.
 
 1. Read the diffs of the gate and pipeline pull requests in F5, with `exceptions.yaml` and `control-mapping.yaml` changes first. Record the result as an addendum to this file.
-2. Find out why the `apply` deployments are rejected (GitHub: repository, Actions, run, the `apply` job, deployment review history) and decide whether the failure is intended. A red push run on `main` is the first thing an auditor sees.
+2. ~~Find out why the `apply` deployments are rejected (GitHub: repository, Actions, run, the `apply` job, deployment review history) and decide whether the failure is intended. A red push run on `main` is the first thing an auditor sees.~~ Done 2026-12-25, see [addendum A1](#addendum-a1-2026-12-25-cause-of-f4).
 3. Decide whether PR #7 and the apparent reset of `main` on 2026-10-05 need an entry in the risk register or the improvement register.
 4. When a second maintainer exists, set `required_approving_review_count` to 1 on `protect-main` and close the gap this review only detects.
+
+## Addendum A1 (2026-12-25): cause of F4
+
+> **REAL RECORD.** Performed 2026-12-25 by the repository owner, AI-assisted (`gh api` queries of workflow runs, jobs and deployment review history). F4 above is left as written on 2026-11-10.
+
+**Cause.** The `apply` deployments were not rejected. They expired. Every `compliance / apply` job from run 37264036408 (2026-10-05 04:34 UTC) onwards entered the `manual-apply-approval` environment, ran **0 steps**, has **0 entries** in its deployment review history (no approval and no rejection), and ended `failure` **30 days and at most one second** after it started. GitHub fails a job that waits for a required reviewer for more than 30 days ([GitHub Docs, "Deploying with GitHub Actions", Using required reviews in workflows](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/control-deployments#using-required-reviews-in-workflows)). The annotation "The deployment was rejected or didn't satisfy other protection rules" is GitHub's generic text for that end state.
+
+| Runs checked | Apply job started (UTC) | Apply job ended (UTC) | Steps | Review entries |
+|---|---|---|---|---|
+| 11 runs, 37264036408 to 37266017890 | 2026-10-05 04:34 to 05:03 | 2026-11-04, same clock time +0–1 s | 0 | 0 |
+| 37414960072, 37415104033, 37498007502 | 2026-10-06 | 2026-11-05, same clock time +0–1 s | 0 | 0 |
+| 38559367091 (F4's "still waiting" run) | 2026-10-14 11:51:30 | 2026-11-13 11:51:31 | 0 | 0 |
+| 43208248370 (after the review period) | 2026-11-12 11:21:32 | 2026-12-12 11:21:33 | 0 | 0 |
+
+The last green apply (run 37262086972, 2026-10-05 04:08 UTC) took 6 seconds with no wait, so the required reviewer was added between 04:08 and 04:34 UTC. That supports, but does not prove, the reviewer change F4 inferred; the environment's settings history was not readable by the tool used.
+
+**Decision.** The failure was not intended, but the control behaved correctly: no apply ran without an approval. The noise came from queuing an apply on every push to `main`, which nobody reviews in a solo repository. From this addendum, `test.yml` passes `simulate_apply` only for a manual `workflow_dispatch` run, so the apply (and CM-04's checksum check before it) runs when the owner starts it and approves it. Push runs on `main` end after the gate and should be green.
+
+**Still open.** CM-04 has no run evidence after 2026-10-05 until the first manual run is approved. The required reviewer stays on `manual-apply-approval`.
 
 ## Limits
 

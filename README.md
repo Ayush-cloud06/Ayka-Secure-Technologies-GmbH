@@ -6,7 +6,7 @@ Every pull request's Terraform plan is scanned by **Checkov, tfsec and custom OP
 
 ## 1. What it shows
 
-The gate checks two workloads. The figures below are from a local run of the same chain at commit `bc11890` on 2026-11-10 ([REAL-INFRA-001](Governance/records/real/infra/REAL-INFRA-001-gate-run-all-roots.md), re-run for `ayka-portal` the same day). The last cited CI run on `main`, [run 37265256207](https://github.com/Ayush-cloud06/Ayka-Secure-Technologies-GmbH/actions/runs/37265256207) (commit `26d08f1`, 88 portal resources, 14 excepted), passed all five gate jobs, but the run as a whole **failed**: its `apply` job was rejected at the approval environment, as in 14 of 20 push runs on `main` in October ([REAL-SOC2-001](Governance/records/real/soc2/REAL-SOC2-001-change-review-2026-10.md) F4; cause not yet investigated).
+The gate checks two workloads. The figures below are from a local run of the same chain at commit `bc11890` on 2026-11-10 ([REAL-INFRA-001](Governance/records/real/infra/REAL-INFRA-001-gate-run-all-roots.md), re-run for `ayka-portal` the same day). The last cited CI run on `main`, [run 37265256207](https://github.com/Ayush-cloud06/Ayka-Secure-Technologies-GmbH/actions/runs/37265256207) (commit `26d08f1`, 88 portal resources, 14 excepted), passed all five gate jobs, but the run as a whole **failed**: its `apply` job waited at the `manual-apply-approval` environment, nobody approved it, and GitHub failed it after 30 days, as in every push run on `main` from 2026-10-05 to 2026-11-12. Nothing was applied without approval; the gate held. Since then the simulated apply runs only when started by hand ([REAL-SOC2-001](Governance/records/real/soc2/REAL-SOC2-001-change-review-2026-10.md) F4 and addendum A1).
 
 | Workload | What it is | Decision | Detail |
 |---|---|---|---|
@@ -75,7 +75,7 @@ The ISMS and SOC 2 documents use a finer control vocabulary (Designed, Gated des
 | Evidence bundle: plan, raw scanner JSON, summary, Markdown report, logs, and a run manifest (commit, run, tool versions, SHA-256 of mapping, exceptions, evaluator and every Rego file) | ✅ Implemented | `.github/actions/evidence/action.yml`, `write-manifest.py` |
 | SHA-256 integrity check between scan and apply over every bundled file, required files enforced, evidence must match the applied commit | ✅ Implemented (integrity, **not** tamper-proof: the hash travels with the files) | `run-apply.sh`, `tests/compliance/test_evidence.py` |
 | No cloud credentials in plan-only CI | ✅ Implemented | no OIDC or `id-token` anywhere in `.github/` |
-| Human approval before apply | ✅ Configured: `manual-apply-approval` and `medium-risk-approval` environments require the owner's review (solo repo, so self-review is allowed) | GitHub environment settings |
+| Human approval before apply | ✅ Configured: `manual-apply-approval` and `medium-risk-approval` environments require the owner's review (solo repo, so self-review is allowed). The simulated apply runs only on a manual `workflow_dispatch` on `main`; push runs stop after the gate | GitHub environment settings, `test.yml` |
 | Branch protection with required checks | ✅ Configured: ruleset `protect-main` requires a PR and the five pipeline checks, and blocks force-push and deletion (0 approvals: a solo owner can't approve their own PR) | GitHub ruleset |
 | Terraform apply | 🎭 Simulated: the verified plan is not applied; the job prints `SIMULATED APPLY` | `run-apply.sh` |
 | Cost estimation | 🎭 Simulated: infracost isn't installed; the step says so and gates nothing | `run-cost-check.sh` |

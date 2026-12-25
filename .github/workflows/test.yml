@@ -63,6 +63,11 @@ jobs:
     with:
       workload_dir: ${{ github.event.inputs.workload_dir || 'Internal-IT/workloads/ayka-portal' }}
       terraform_version: 1.7.5
+      # The simulated apply waits for a human at the `manual-apply-approval`
+      # environment. Queuing it on every push left unapproved jobs that GitHub
+      # fails after 30 days (REAL-SOC2-001 addendum A1). It now runs only when
+      # started by hand on main, so each apply has a deliberate approval.
+      simulate_apply: ${{ github.event_name == 'workflow_dispatch' }}
 
   # Platform roots (SOC 2 G12). A separate job, so the required check names of
   # `compliance` and `regression` do not change. Plan mode: offline plan with mock
