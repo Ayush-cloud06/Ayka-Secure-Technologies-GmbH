@@ -399,6 +399,8 @@ controls:
         policy_id: CKV_AWS_62
       - tool: checkov
         policy_id: CKV_AWS_63
+      - tool: tfsec
+        policy_id: AVD-AWS-0057
     evidence:
       source: opa
       artifact: opa-result.json

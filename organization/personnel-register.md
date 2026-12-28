@@ -31,7 +31,7 @@ Employee identifiers are used for audit references, access reviews, and security
 
 Employee ID | Name | Primary Role | Secondary Role | Department | Employment Type | Line Manager | Security Role | Start Date
 ----------- | ---- | ------------ | -------------- | ---------- | --------------- | ------------ | ------------- | ----------
-EMP-001 | Ayush Kumar Yadav | Managing Director (CEO) | Founder | Executive | Full-time | Board | Risk Acceptance Authority | 01-01-2026
+EMP-001 | Stefan Krüger | Managing Director (CEO) | Founder | Executive | Full-time | Board | Risk Acceptance Authority | 01-01-2026
 EMP-002 | Anna Schneider | Chief Information Security Officer (CISO) | ISMS Owner | Information Security | Full-time | EMP-001 | ISMS Owner | 01-01-2026
 EMP-003 | Lukas Weber | Cloud Platform Engineer | DevSecOps | Engineering | Full-time | EMP-002 | Privileged Administrator | 10-01-2026
 EMP-004 | Maria Hoffmann | Compliance Analyst | GDPR Lead | Compliance | Full-time | EMP-002 | Internal Auditor | 12-01-2026

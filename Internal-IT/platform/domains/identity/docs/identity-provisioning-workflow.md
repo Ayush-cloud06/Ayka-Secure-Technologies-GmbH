@@ -30,7 +30,7 @@ When a new employee is onboarded (or changes roles), IT must execute the followi
 ### Step 1: Create the User in Entra ID
 All identity lifecycles begin in the Identity Provider (IdP).
 1. Navigate to **Microsoft Entra ID > Users**.
-2. Create the new user with their official company UPN (e.g., `firstname.lastname@aykasecure.com`).
+2. Create the new user with their official company UPN (e.g., `firstname.lastname@ayka.example`).
 3. Assign the user to the `AWS IAM Identity Center` Enterprise Application in Entra ID. 
    *(Note: This flags the user to be picked up by the SCIM provisioning agent).*
 

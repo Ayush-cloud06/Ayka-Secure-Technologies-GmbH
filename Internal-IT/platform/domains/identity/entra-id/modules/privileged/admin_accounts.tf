@@ -2,7 +2,7 @@ resource "azuread_user" "admin_users" {
 
   for_each = var.privileged_personnel
 
-  user_principal_name = "admin-${lower(each.key)}@ayushgta175outlook.onmicrosoft.com"
+  user_principal_name = "admin-${lower(each.key)}@ayka.example"
   display_name        = "Admin ${each.value.display_name}"
   mail_nickname       = "admin${lower(each.key)}"
 

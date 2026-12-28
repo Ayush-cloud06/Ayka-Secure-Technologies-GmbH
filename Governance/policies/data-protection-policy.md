@@ -56,7 +56,7 @@ The rights-request procedure, DPIA screening, transfer assessment and DPO decisi
 
 Primary legal source: [GDPR, Regulation (EU) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj), notably Articles 5–6, 12–22, 25, 28, 30, 32–39 and 44–49. The online text was unavailable during this document review; exact applicability and deadlines are **to verify** against the current text before operational use. Do not treat this draft as an opinion on compliance.
 
-Status: Designed, evidenced by this policy, the [processing record](../GDPR/record-of-processing-activities.md), [processor register](../GDPR/processor-register.md) and [technical and organisational measures](../GDPR/technical-and-organization-measures/identity-and-access-toms.md). No request, breach, deletion or training evidence exists. Compliance & Risk Management reviews the records annually and before each processing change; unresolved prerequisites go to the CISO and Managing Director.
+Status: Designed, evidenced by this policy, the [processing record](../GDPR/record-of-processing-activities.md), [processor register](../GDPR/processor-register.md) and [technical and organisational measures](../GDPR/technical-and-organisational-measures/identity-and-access-toms.md). No request, breach, deletion or training evidence exists. Compliance & Risk Management reviews the records annually and before each processing change; unresolved prerequisites go to the CISO and Managing Director.
 
 ## Revision history
 

@@ -1,0 +1,4030 @@
+{
+  "schema_version": "2.2",
+  "scan_mode": "plan",
+  "workload_dir": "Internal-IT/workloads/control-validation-scenarios",
+  "tools_not_run": {},
+  "decision": "fail",
+  "approval_required": false,
+  "decision_basis": {
+    "high_findings": 20,
+    "medium_findings": 34,
+    "low_findings": 10,
+    "unmapped_findings": 16,
+    "excepted_findings": 0
+  },
+  "totals": {
+    "HIGH": 20,
+    "MEDIUM": 34,
+    "LOW": 10
+  },
+  "by_tool": {
+    "checkov": {
+      "totals": {
+        "HIGH": 3,
+        "MEDIUM": 20,
+        "LOW": 7
+      },
+      "total_findings": 30,
+      "mapped_findings": 17,
+      "unmapped_findings": 13
+    },
+    "opa": {
+      "totals": {
+        "HIGH": 4,
+        "MEDIUM": 3,
+        "LOW": 1
+      },
+      "total_findings": 8,
+      "mapped_findings": 8,
+      "unmapped_findings": 0
+    },
+    "tfsec": {
+      "totals": {
+        "HIGH": 13,
+        "MEDIUM": 11,
+        "LOW": 2
+      },
+      "total_findings": 26,
+      "mapped_findings": 23,
+      "unmapped_findings": 3
+    }
+  },
+  "by_control": {
+    "EC2_MISSING_IMDSV2": {
+      "title": "EC2 instances must enforce IMDSv2",
+      "frameworks": {
+        "iso27001": [
+          "A.8.9",
+          "A.8.20"
+        ],
+        "soc2": [
+          "CC6.6",
+          "CC7.1"
+        ]
+      },
+      "severity": "HIGH",
+      "total_findings": 3,
+      "tools": [
+        "checkov",
+        "opa",
+        "tfsec"
+      ],
+      "resources": [
+        "module.ec2_imdsv2[0]",
+        "module.ec2_imdsv2[0].aws_instance.bad_instance"
+      ]
+    },
+    "EC2_OPEN_SSH": {
+      "title": "Security groups must not allow public SSH access",
+      "frameworks": {
+        "iso27001": [
+          "A.8.20",
+          "A.8.21"
+        ],
+        "soc2": [
+          "CC6.1",
+          "CC6.6"
+        ]
+      },
+      "severity": "HIGH",
+      "total_findings": 3,
+      "tools": [
+        "checkov",
+        "opa",
+        "tfsec"
+      ],
+      "resources": [
+        "module.ec2_openssh[0]",
+        "module.ec2_openssh[0].aws_security_group.open_ssh"
+      ]
+    },
+    "EC2_PUBLIC_EGRESS": {
+      "title": "Security groups should not allow unrestricted public egress",
+      "frameworks": {
+        "iso27001": [
+          "A.8.20",
+          "A.8.21"
+        ],
+        "soc2": [
+          "CC6.6"
+        ]
+      },
+      "severity": "HIGH",
+      "total_findings": 2,
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "resources": [
+        "module.ec2_openssh[0]",
+        "module.ec2_openssh[0].aws_security_group.open_ssh"
+      ]
+    },
+    "S3_NOTIFICATIONS_DISABLED": {
+      "title": "S3 buckets should have event notifications enabled",
+      "frameworks": {
+        "iso27001": [
+          "A.8.15",
+          "A.8.16"
+        ],
+        "soc2": [
+          "CC7.2"
+        ]
+      },
+      "severity": "LOW",
+      "total_findings": 2,
+      "tools": [
+        "checkov"
+      ],
+      "resources": [
+        "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+        "module.s3_public[0].aws_s3_bucket.public_bucket"
+      ]
+    },
+    "SECURITY_GROUP_UNUSED": {
+      "title": "Security groups should be attached to a resource",
+      "frameworks": {
+        "iso27001": [
+          "A.8.15",
+          "A.5.15"
+        ],
+        "soc2": [
+          "CC6.6"
+        ]
+      },
+      "severity": "LOW",
+      "total_findings": 1,
+      "tools": [
+        "checkov"
+      ],
+      "resources": [
+        "module.ec2_openssh[0].aws_security_group.open_ssh"
+      ]
+    },
+    "VPC_FLOW_LOGS_MISSING": {
+      "title": "VPCs should have flow logs enabled",
+      "frameworks": {
+        "iso27001": [
+          "A.8.15",
+          "A.8.16"
+        ],
+        "soc2": [
+          "CC7.2"
+        ]
+      },
+      "severity": "MEDIUM",
+      "total_findings": 2,
+      "tools": [
+        "checkov",
+        "opa"
+      ],
+      "resources": [
+        "module.vpc_permissive_network_acl[0].aws_vpc.scenario"
+      ]
+    },
+    "S3_KMS_ENCRYPTION_REQUIRED": {
+      "title": "S3 buckets should use KMS-backed server-side encryption",
+      "frameworks": {
+        "iso27001": [
+          "A.8.24"
+        ],
+        "soc2": [
+          "CC6.1",
+          "C1.1"
+        ]
+      },
+      "severity": "MEDIUM",
+      "total_findings": 2,
+      "tools": [
+        "checkov"
+      ],
+      "resources": [
+        "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+        "module.s3_public[0].aws_s3_bucket.public_bucket"
+      ]
+    },
+    "S3_REPLICATION_DISABLED": {
+      "title": "S3 bucket replication should be enabled",
+      "frameworks": {
+        "iso27001": [
+          "A.8.13",
+          "A.5.30"
+        ],
+        "soc2": [
+          "A1.2"
+        ]
+      },
+      "severity": "LOW",
+      "total_findings": 2,
+      "tools": [
+        "checkov"
+      ],
+      "resources": [
+        "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+        "module.s3_public[0].aws_s3_bucket.public_bucket"
+      ]
+    },
+    "S3_LOGGING_DISABLED": {
+      "title": "S3 buckets should have access logging enabled",
+      "frameworks": {
+        "iso27001": [
+          "A.8.15",
+          "A.8.16"
+        ],
+        "soc2": [
+          "CC7.2"
+        ]
+      },
+      "severity": "MEDIUM",
+      "total_findings": 4,
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "resources": [
+        "module.s3_encryption[0]",
+        "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+        "module.s3_public[0]",
+        "module.s3_public[0].aws_s3_bucket.public_bucket"
+      ]
+    },
+    "S3_VERSIONING_DISABLED": {
+      "title": "S3 bucket versioning should be enabled",
+      "frameworks": {
+        "iso27001": [
+          "A.8.13",
+          "A.5.30"
+        ],
+        "soc2": [
+          "A1.2"
+        ]
+      },
+      "severity": "MEDIUM",
+      "total_findings": 4,
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "resources": [
+        "module.s3_encryption[0]",
+        "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+        "module.s3_public[0]",
+        "module.s3_public[0].aws_s3_bucket.public_bucket"
+      ]
+    },
+    "S3_LIFECYCLE_DISABLED": {
+      "title": "S3 buckets should have a lifecycle configuration",
+      "frameworks": {
+        "iso27001": [
+          "A.8.13"
+        ],
+        "soc2": [
+          "C1.2"
+        ]
+      },
+      "severity": "LOW",
+      "total_findings": 2,
+      "tools": [
+        "checkov"
+      ],
+      "resources": [
+        "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+        "module.s3_public[0].aws_s3_bucket.public_bucket"
+      ]
+    },
+    "EC2_MISSING_TAGS": {
+      "title": "EC2 instances should include mandatory governance tags",
+      "frameworks": {
+        "iso27001": [
+          "A.5.9"
+        ],
+        "soc2": [
+          "CC6.1"
+        ]
+      },
+      "severity": "LOW",
+      "total_findings": 1,
+      "tools": [
+        "opa"
+      ],
+      "resources": [
+        "module.ec2_imdsv2[0].aws_instance.bad_instance"
+      ]
+    },
+    "S3_ENCRYPTION_MISSING": {
+      "title": "S3 buckets should use server-side encryption",
+      "frameworks": {
+        "iso27001": [
+          "A.8.24"
+        ],
+        "soc2": [
+          "CC6.1",
+          "C1.1"
+        ]
+      },
+      "severity": "MEDIUM",
+      "total_findings": 6,
+      "tools": [
+        "opa",
+        "tfsec"
+      ],
+      "resources": [
+        "module.s3_encryption[0]",
+        "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+        "module.s3_public[0]",
+        "module.s3_public[0].aws_s3_bucket.public_bucket"
+      ]
+    },
+    "S3_PUBLIC_ACCESS": {
+      "title": "S3 buckets must not be publicly accessible",
+      "frameworks": {
+        "iso27001": [
+          "A.8.12",
+          "A.8.24"
+        ],
+        "soc2": [
+          "CC6.1",
+          "CC6.6",
+          "C1.1"
+        ]
+      },
+      "severity": "HIGH",
+      "total_findings": 10,
+      "tools": [
+        "opa",
+        "tfsec"
+      ],
+      "resources": [
+        "module.s3_encryption[0]",
+        "module.s3_public[0]",
+        "module.s3_public[0].aws_s3_bucket.public_bucket"
+      ]
+    },
+    "NETWORK_ACL_UNRESTRICTED_INGRESS": {
+      "title": "Network ACLs must not allow unrestricted ingress",
+      "frameworks": {
+        "iso27001": [
+          "A.8.20",
+          "A.8.21"
+        ],
+        "soc2": [
+          "CC6.6"
+        ]
+      },
+      "severity": "HIGH",
+      "total_findings": 1,
+      "tools": [
+        "opa"
+      ],
+      "resources": [
+        "module.vpc_permissive_network_acl[0].aws_network_acl.permissive"
+      ]
+    },
+    "EC2_SECURITY_GROUP_RULE_DESCRIPTION": {
+      "title": "Security group rules should include descriptions",
+      "frameworks": {
+        "iso27001": [
+          "A.5.37"
+        ],
+        "soc2": [
+          "CC6.6",
+          "CC8.1"
+        ]
+      },
+      "severity": "LOW",
+      "total_findings": 2,
+      "tools": [
+        "tfsec"
+      ],
+      "resources": [
+        "module.ec2_openssh[0]"
+      ]
+    },
+    "EC2_ROOT_VOLUME_UNENCRYPTED": {
+      "title": "EC2 root volumes should be encrypted",
+      "frameworks": {
+        "iso27001": [
+          "A.8.24"
+        ],
+        "soc2": [
+          "CC6.1"
+        ]
+      },
+      "severity": "HIGH",
+      "total_findings": 1,
+      "tools": [
+        "tfsec"
+      ],
+      "resources": [
+        "module.ec2_imdsv2[0]"
+      ]
+    }
+  },
+  "metadata_coverage": {
+    "description": "Share of reported findings that map to a control. It is not detection coverage: a problem no scanner reports never enters the denominator.",
+    "total_findings": 64,
+    "mapped_findings": 48,
+    "unmapped_findings": 16,
+    "findings_mapped_percentage": 75.0,
+    "mapped_percentage": 75.0,
+    "by_tool": {
+      "checkov": {
+        "total_findings": 30,
+        "mapped_findings": 17,
+        "unmapped_findings": 13,
+        "findings_mapped_percentage": 56.67,
+        "mapped_percentage": 56.67
+      },
+      "opa": {
+        "total_findings": 8,
+        "mapped_findings": 8,
+        "unmapped_findings": 0,
+        "findings_mapped_percentage": 100.0,
+        "mapped_percentage": 100.0
+      },
+      "tfsec": {
+        "total_findings": 26,
+        "mapped_findings": 23,
+        "unmapped_findings": 3,
+        "findings_mapped_percentage": 88.46,
+        "mapped_percentage": 88.46
+      }
+    }
+  },
+  "distinct_totals": {
+    "HIGH": 7,
+    "MEDIUM": 25,
+    "LOW": 9
+  },
+  "distinct_findings": [
+    {
+      "issue": "EC2_MISSING_IMDSV2",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "severity": "HIGH",
+      "tools": [
+        "checkov",
+        "opa",
+        "tfsec"
+      ],
+      "reports": 3
+    },
+    {
+      "issue": "EC2_MISSING_TAGS",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "severity": "LOW",
+      "tools": [
+        "opa"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "EC2_OPEN_SSH",
+      "resource": "module.ec2_openssh[0].aws_security_group.open_ssh",
+      "severity": "HIGH",
+      "tools": [
+        "checkov",
+        "opa",
+        "tfsec"
+      ],
+      "reports": 3
+    },
+    {
+      "issue": "EC2_PUBLIC_EGRESS",
+      "resource": "module.ec2_openssh[0].aws_security_group.open_ssh",
+      "severity": "HIGH",
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "reports": 2
+    },
+    {
+      "issue": "EC2_ROOT_VOLUME_UNENCRYPTED",
+      "resource": "module.ec2_imdsv2[0]",
+      "severity": "HIGH",
+      "tools": [
+        "tfsec"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "EC2_SECURITY_GROUP_RULE_DESCRIPTION",
+      "resource": "module.ec2_openssh[0]",
+      "severity": "LOW",
+      "tools": [
+        "tfsec"
+      ],
+      "reports": 2
+    },
+    {
+      "issue": "NETWORK_ACL_UNRESTRICTED_INGRESS",
+      "resource": "module.vpc_permissive_network_acl[0].aws_network_acl.permissive",
+      "severity": "HIGH",
+      "tools": [
+        "opa"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "S3_ENCRYPTION_MISSING",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "severity": "MEDIUM",
+      "tools": [
+        "opa",
+        "tfsec"
+      ],
+      "reports": 3
+    },
+    {
+      "issue": "S3_ENCRYPTION_MISSING",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "severity": "MEDIUM",
+      "tools": [
+        "opa",
+        "tfsec"
+      ],
+      "reports": 3
+    },
+    {
+      "issue": "S3_KMS_ENCRYPTION_REQUIRED",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "S3_KMS_ENCRYPTION_REQUIRED",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "S3_LIFECYCLE_DISABLED",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "severity": "LOW",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "S3_LIFECYCLE_DISABLED",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "severity": "LOW",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "S3_LOGGING_DISABLED",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "reports": 2
+    },
+    {
+      "issue": "S3_LOGGING_DISABLED",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "reports": 2
+    },
+    {
+      "issue": "S3_NOTIFICATIONS_DISABLED",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "severity": "LOW",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "S3_NOTIFICATIONS_DISABLED",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "severity": "LOW",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "S3_PUBLIC_ACCESS",
+      "resource": "module.s3_encryption[0]",
+      "severity": "HIGH",
+      "tools": [
+        "tfsec"
+      ],
+      "reports": 4
+    },
+    {
+      "issue": "S3_PUBLIC_ACCESS",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "severity": "HIGH",
+      "tools": [
+        "opa",
+        "tfsec"
+      ],
+      "reports": 6
+    },
+    {
+      "issue": "S3_REPLICATION_DISABLED",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "severity": "LOW",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "S3_REPLICATION_DISABLED",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "severity": "LOW",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "S3_VERSIONING_DISABLED",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "reports": 2
+    },
+    {
+      "issue": "S3_VERSIONING_DISABLED",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "reports": 2
+    },
+    {
+      "issue": "SECURITY_GROUP_UNUSED",
+      "resource": "module.ec2_openssh[0].aws_security_group.open_ssh",
+      "severity": "LOW",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "VPC_FLOW_LOGS_MISSING",
+      "resource": "module.vpc_permissive_network_acl[0].aws_vpc.scenario",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov",
+        "opa"
+      ],
+      "reports": 2
+    },
+    {
+      "issue": "checkov:CKV2_AWS_1",
+      "resource": "module.vpc_permissive_network_acl[0].aws_network_acl.permissive",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "checkov:CKV2_AWS_12",
+      "resource": "module.vpc_permissive_network_acl[0].aws_vpc.scenario",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "checkov:CKV2_AWS_41",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "checkov:CKV2_AWS_6",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "checkov:CKV2_AWS_6",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "checkov:CKV_AWS_126",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "checkov:CKV_AWS_135",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "checkov:CKV_AWS_20",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "checkov:CKV_AWS_229",
+      "resource": "module.vpc_permissive_network_acl[0].aws_network_acl.permissive",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "checkov:CKV_AWS_230",
+      "resource": "module.vpc_permissive_network_acl[0].aws_network_acl.permissive",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "checkov:CKV_AWS_231",
+      "resource": "module.vpc_permissive_network_acl[0].aws_network_acl.permissive",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "checkov:CKV_AWS_232",
+      "resource": "module.vpc_permissive_network_acl[0].aws_network_acl.permissive",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "checkov:CKV_AWS_8",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "severity": "MEDIUM",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "tfsec:AVD-AWS-0094",
+      "resource": "module.s3_encryption[0]",
+      "severity": "MEDIUM",
+      "tools": [
+        "tfsec"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "tfsec:AVD-AWS-0094",
+      "resource": "module.s3_public[0]",
+      "severity": "MEDIUM",
+      "tools": [
+        "tfsec"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "tfsec:AVD-AWS-0178",
+      "resource": "module.vpc_permissive_network_acl[0]",
+      "severity": "MEDIUM",
+      "tools": [
+        "tfsec"
+      ],
+      "reports": 1
+    }
+  ],
+  "mapped_findings": [
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_79",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Ensure Instance Metadata Service Version 1 is not enabled",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "EC2_MISSING_IMDSV2",
+      "control": {
+        "id": "EC2_MISSING_IMDSV2",
+        "title": "EC2 instances must enforce IMDSv2",
+        "domain": "instance_hardening",
+        "category": "compute_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.9",
+            "A.8.20"
+          ],
+          "soc2": [
+            "CC6.6",
+            "CC7.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Set metadata_options.http_tokens to required on EC2 instances."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_24",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+      "resource": "module.ec2_openssh[0].aws_security_group.open_ssh",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "EC2_OPEN_SSH",
+      "control": {
+        "id": "EC2_OPEN_SSH",
+        "title": "Security groups must not allow public SSH access",
+        "domain": "compute_security",
+        "category": "network_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.20",
+            "A.8.21"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Restrict SSH ingress to approved administrative networks or remove the rule entirely."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_382",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1",
+      "resource": "module.ec2_openssh[0].aws_security_group.open_ssh",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "EC2_PUBLIC_EGRESS",
+      "control": {
+        "id": "EC2_PUBLIC_EGRESS",
+        "title": "Security groups should not allow unrestricted public egress",
+        "domain": "egress_control",
+        "category": "network_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.20",
+            "A.8.21"
+          ],
+          "soc2": [
+            "CC6.6"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Restrict security group egress to only approved destinations and ports."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_62",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure S3 buckets should have event notifications enabled",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_NOTIFICATIONS_DISABLED",
+      "control": {
+        "id": "S3_NOTIFICATIONS_DISABLED",
+        "title": "S3 buckets should have event notifications enabled",
+        "domain": "storage_visibility",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16"
+          ],
+          "soc2": [
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Configure S3 bucket notifications for relevant events to an approved destination."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_62",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure S3 buckets should have event notifications enabled",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_NOTIFICATIONS_DISABLED",
+      "control": {
+        "id": "S3_NOTIFICATIONS_DISABLED",
+        "title": "S3 buckets should have event notifications enabled",
+        "domain": "storage_visibility",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16"
+          ],
+          "soc2": [
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Configure S3 bucket notifications for relevant events to an approved destination."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_5",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that Security Groups are attached to another resource",
+      "resource": "module.ec2_openssh[0].aws_security_group.open_ssh",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "SECURITY_GROUP_UNUSED",
+      "control": {
+        "id": "SECURITY_GROUP_UNUSED",
+        "title": "Security groups should be attached to a resource",
+        "domain": "resource_management",
+        "category": "network_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.5.15"
+          ],
+          "soc2": [
+            "CC6.6"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove unused security groups or ensure they are attached to an active resource."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_11",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Ensure VPC flow logging is enabled in all VPCs",
+      "resource": "module.vpc_permissive_network_acl[0].aws_vpc.scenario",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "VPC_FLOW_LOGS_MISSING",
+      "control": {
+        "id": "VPC_FLOW_LOGS_MISSING",
+        "title": "VPCs should have flow logs enabled",
+        "domain": "network_visibility",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16"
+          ],
+          "soc2": [
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable VPC flow logs for each managed VPC."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_145",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Ensure that S3 buckets are encrypted with KMS by default",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_KMS_ENCRYPTION_REQUIRED",
+      "control": {
+        "id": "S3_KMS_ENCRYPTION_REQUIRED",
+        "title": "S3 buckets should use KMS-backed server-side encryption",
+        "domain": "storage_encryption",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Configure S3 bucket encryption to use an approved KMS key."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_145",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Ensure that S3 buckets are encrypted with KMS by default",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_KMS_ENCRYPTION_REQUIRED",
+      "control": {
+        "id": "S3_KMS_ENCRYPTION_REQUIRED",
+        "title": "S3 buckets should use KMS-backed server-side encryption",
+        "domain": "storage_encryption",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Configure S3 bucket encryption to use an approved KMS key."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_144",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that S3 bucket has cross-region replication enabled",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_REPLICATION_DISABLED",
+      "control": {
+        "id": "S3_REPLICATION_DISABLED",
+        "title": "S3 bucket replication should be enabled",
+        "domain": "storage_resilience",
+        "category": "resilience",
+        "frameworks": {
+          "iso27001": [
+            "A.8.13",
+            "A.5.30"
+          ],
+          "soc2": [
+            "A1.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable cross-region replication for S3 buckets containing critical data."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_144",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that S3 bucket has cross-region replication enabled",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_REPLICATION_DISABLED",
+      "control": {
+        "id": "S3_REPLICATION_DISABLED",
+        "title": "S3 bucket replication should be enabled",
+        "domain": "storage_resilience",
+        "category": "resilience",
+        "frameworks": {
+          "iso27001": [
+            "A.8.13",
+            "A.5.30"
+          ],
+          "soc2": [
+            "A1.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable cross-region replication for S3 buckets containing critical data."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_18",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Ensure the S3 bucket has access logging enabled",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_LOGGING_DISABLED",
+      "control": {
+        "id": "S3_LOGGING_DISABLED",
+        "title": "S3 buckets should have access logging enabled",
+        "domain": "storage_visibility",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16"
+          ],
+          "soc2": [
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable access logging for S3 buckets where access monitoring is required."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_18",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Ensure the S3 bucket has access logging enabled",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_LOGGING_DISABLED",
+      "control": {
+        "id": "S3_LOGGING_DISABLED",
+        "title": "S3 buckets should have access logging enabled",
+        "domain": "storage_visibility",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16"
+          ],
+          "soc2": [
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable access logging for S3 buckets where access monitoring is required."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_21",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Ensure all data stored in the S3 bucket have versioning enabled",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_VERSIONING_DISABLED",
+      "control": {
+        "id": "S3_VERSIONING_DISABLED",
+        "title": "S3 bucket versioning should be enabled",
+        "domain": "storage_resilience",
+        "category": "resilience",
+        "frameworks": {
+          "iso27001": [
+            "A.8.13",
+            "A.5.30"
+          ],
+          "soc2": [
+            "A1.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable versioning on S3 buckets that store persistent or recoverable data."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_21",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Ensure all data stored in the S3 bucket have versioning enabled",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_VERSIONING_DISABLED",
+      "control": {
+        "id": "S3_VERSIONING_DISABLED",
+        "title": "S3 bucket versioning should be enabled",
+        "domain": "storage_resilience",
+        "category": "resilience",
+        "frameworks": {
+          "iso27001": [
+            "A.8.13",
+            "A.5.30"
+          ],
+          "soc2": [
+            "A1.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable versioning on S3 buckets that store persistent or recoverable data."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_61",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that an S3 bucket has a lifecycle configuration",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_LIFECYCLE_DISABLED",
+      "control": {
+        "id": "S3_LIFECYCLE_DISABLED",
+        "title": "S3 buckets should have a lifecycle configuration",
+        "domain": "storage_resilience",
+        "category": "resilience",
+        "frameworks": {
+          "iso27001": [
+            "A.8.13"
+          ],
+          "soc2": [
+            "C1.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add a lifecycle configuration to S3 buckets to manage data retention and transitions."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_61",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that an S3 bucket has a lifecycle configuration",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_LIFECYCLE_DISABLED",
+      "control": {
+        "id": "S3_LIFECYCLE_DISABLED",
+        "title": "S3 buckets should have a lifecycle configuration",
+        "domain": "storage_resilience",
+        "category": "resilience",
+        "frameworks": {
+          "iso27001": [
+            "A.8.13"
+          ],
+          "soc2": [
+            "C1.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add a lifecycle configuration to S3 buckets to manage data retention and transitions."
+      }
+    },
+    {
+      "tool": "opa",
+      "source": "policies.terraform.aws_ec2",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "EC2 instance module.ec2_imdsv2[0].aws_instance.bad_instance does not enforce IMDSv2 (http_tokens must be 'required')",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "mapped": true,
+      "mapping_method": "control_id_prefix",
+      "control_id": "EC2_MISSING_IMDSV2",
+      "control": {
+        "id": "EC2_MISSING_IMDSV2",
+        "title": "EC2 instances must enforce IMDSv2",
+        "domain": "instance_hardening",
+        "category": "compute_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.9",
+            "A.8.20"
+          ],
+          "soc2": [
+            "CC6.6",
+            "CC7.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Set metadata_options.http_tokens to required on EC2 instances."
+      }
+    },
+    {
+      "tool": "opa",
+      "source": "policies.terraform.aws_ec2",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "EC2 instance module.ec2_imdsv2[0].aws_instance.bad_instance is missing mandatory tags: {\"CostCenter\", \"Environment\", \"Owner\"}",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "mapped": true,
+      "mapping_method": "control_id_prefix",
+      "control_id": "EC2_MISSING_TAGS",
+      "control": {
+        "id": "EC2_MISSING_TAGS",
+        "title": "EC2 instances should include mandatory governance tags",
+        "domain": "asset_management",
+        "category": "governance",
+        "frameworks": {
+          "iso27001": [
+            "A.5.9"
+          ],
+          "soc2": [
+            "CC6.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add the required governance tags to each EC2 instance definition."
+      }
+    },
+    {
+      "tool": "opa",
+      "source": "policies.terraform.aws_ec2",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Security group module.ec2_openssh[0].aws_security_group.open_ssh allows SSH (22) from the internet",
+      "resource": "module.ec2_openssh[0].aws_security_group.open_ssh",
+      "mapped": true,
+      "mapping_method": "control_id_prefix",
+      "control_id": "EC2_OPEN_SSH",
+      "control": {
+        "id": "EC2_OPEN_SSH",
+        "title": "Security groups must not allow public SSH access",
+        "domain": "compute_security",
+        "category": "network_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.20",
+            "A.8.21"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Restrict SSH ingress to approved administrative networks or remove the rule entirely."
+      }
+    },
+    {
+      "tool": "opa",
+      "source": "policies.terraform.aws_s3",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "S3 bucket module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket is not encrypted",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "mapped": true,
+      "mapping_method": "control_id_prefix",
+      "control_id": "S3_ENCRYPTION_MISSING",
+      "control": {
+        "id": "S3_ENCRYPTION_MISSING",
+        "title": "S3 buckets should use server-side encryption",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add server-side encryption configuration for each S3 bucket."
+      }
+    },
+    {
+      "tool": "opa",
+      "source": "policies.terraform.aws_s3",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "S3 bucket module.s3_public[0].aws_s3_bucket.public_bucket is not encrypted",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": true,
+      "mapping_method": "control_id_prefix",
+      "control_id": "S3_ENCRYPTION_MISSING",
+      "control": {
+        "id": "S3_ENCRYPTION_MISSING",
+        "title": "S3 buckets should use server-side encryption",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add server-side encryption configuration for each S3 bucket."
+      }
+    },
+    {
+      "tool": "opa",
+      "source": "policies.terraform.aws_s3",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "S3 bucket module.s3_public[0].aws_s3_bucket.public_bucket is public",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": true,
+      "mapping_method": "control_id_prefix",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "opa",
+      "source": "policies.terraform.aws_vpc",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Network ACL module.vpc_permissive_network_acl[0].aws_network_acl.permissive allows unrestricted ingress from the internet",
+      "resource": "module.vpc_permissive_network_acl[0].aws_network_acl.permissive",
+      "mapped": true,
+      "mapping_method": "control_id_prefix",
+      "control_id": "NETWORK_ACL_UNRESTRICTED_INGRESS",
+      "control": {
+        "id": "NETWORK_ACL_UNRESTRICTED_INGRESS",
+        "title": "Network ACLs must not allow unrestricted ingress",
+        "domain": "network_hardening",
+        "category": "network_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.20",
+            "A.8.21"
+          ],
+          "soc2": [
+            "CC6.6"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Restrict NACL ingress rules to approved CIDR ranges and required ports only."
+      }
+    },
+    {
+      "tool": "opa",
+      "source": "policies.terraform.aws_vpc",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "VPC module.vpc_permissive_network_acl[0].aws_vpc.scenario does not have Flow Logs enabled",
+      "resource": "module.vpc_permissive_network_acl[0].aws_vpc.scenario",
+      "mapped": true,
+      "mapping_method": "control_id_prefix",
+      "control_id": "VPC_FLOW_LOGS_MISSING",
+      "control": {
+        "id": "VPC_FLOW_LOGS_MISSING",
+        "title": "VPCs should have flow logs enabled",
+        "domain": "network_visibility",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16"
+          ],
+          "soc2": [
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable VPC flow logs for each managed VPC."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0124",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Security group rule does not have a description.",
+      "resource": "module.ec2_openssh[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "EC2_SECURITY_GROUP_RULE_DESCRIPTION",
+      "control": {
+        "id": "EC2_SECURITY_GROUP_RULE_DESCRIPTION",
+        "title": "Security group rules should include descriptions",
+        "domain": "change_clarity",
+        "category": "governance",
+        "frameworks": {
+          "iso27001": [
+            "A.5.37"
+          ],
+          "soc2": [
+            "CC6.6",
+            "CC8.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add clear descriptions to all ingress and egress security group rules."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0124",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Security group rule does not have a description.",
+      "resource": "module.ec2_openssh[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "EC2_SECURITY_GROUP_RULE_DESCRIPTION",
+      "control": {
+        "id": "EC2_SECURITY_GROUP_RULE_DESCRIPTION",
+        "title": "Security group rules should include descriptions",
+        "domain": "change_clarity",
+        "category": "governance",
+        "frameworks": {
+          "iso27001": [
+            "A.5.37"
+          ],
+          "soc2": [
+            "CC6.6",
+            "CC8.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add clear descriptions to all ingress and egress security group rules."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0131",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Root block device is not encrypted.",
+      "resource": "module.ec2_imdsv2[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "EC2_ROOT_VOLUME_UNENCRYPTED",
+      "control": {
+        "id": "EC2_ROOT_VOLUME_UNENCRYPTED",
+        "title": "EC2 root volumes should be encrypted",
+        "domain": "storage_encryption",
+        "category": "compute_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable encryption on root block devices for EC2 instances."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0028",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Instance does not require IMDS access to require a token",
+      "resource": "module.ec2_imdsv2[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "EC2_MISSING_IMDSV2",
+      "control": {
+        "id": "EC2_MISSING_IMDSV2",
+        "title": "EC2 instances must enforce IMDSv2",
+        "domain": "instance_hardening",
+        "category": "compute_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.9",
+            "A.8.20"
+          ],
+          "soc2": [
+            "CC6.6",
+            "CC7.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Set metadata_options.http_tokens to required on EC2 instances."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0104",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Security group rule allows egress to multiple public internet addresses.",
+      "resource": "module.ec2_openssh[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "EC2_PUBLIC_EGRESS",
+      "control": {
+        "id": "EC2_PUBLIC_EGRESS",
+        "title": "Security groups should not allow unrestricted public egress",
+        "domain": "egress_control",
+        "category": "network_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.20",
+            "A.8.21"
+          ],
+          "soc2": [
+            "CC6.6"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Restrict security group egress to only approved destinations and ports."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0107",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Security group rule allows ingress from public internet.",
+      "resource": "module.ec2_openssh[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "EC2_OPEN_SSH",
+      "control": {
+        "id": "EC2_OPEN_SSH",
+        "title": "Security groups must not allow public SSH access",
+        "domain": "compute_security",
+        "category": "network_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.20",
+            "A.8.21"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Restrict SSH ingress to approved administrative networks or remove the rule entirely."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0086",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "No public access block so not blocking public acls",
+      "resource": "module.s3_public[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0086",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "No public access block so not blocking public acls",
+      "resource": "module.s3_encryption[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0087",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "No public access block so not blocking public policies",
+      "resource": "module.s3_public[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0087",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "No public access block so not blocking public policies",
+      "resource": "module.s3_encryption[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0088",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Bucket does not have encryption enabled",
+      "resource": "module.s3_public[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_ENCRYPTION_MISSING",
+      "control": {
+        "id": "S3_ENCRYPTION_MISSING",
+        "title": "S3 buckets should use server-side encryption",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add server-side encryption configuration for each S3 bucket."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0088",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Bucket does not have encryption enabled",
+      "resource": "module.s3_encryption[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_ENCRYPTION_MISSING",
+      "control": {
+        "id": "S3_ENCRYPTION_MISSING",
+        "title": "S3 buckets should use server-side encryption",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add server-side encryption configuration for each S3 bucket."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0089",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Bucket does not have logging enabled",
+      "resource": "module.s3_public[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_LOGGING_DISABLED",
+      "control": {
+        "id": "S3_LOGGING_DISABLED",
+        "title": "S3 buckets should have access logging enabled",
+        "domain": "storage_visibility",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16"
+          ],
+          "soc2": [
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable access logging for S3 buckets where access monitoring is required."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0089",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Bucket does not have logging enabled",
+      "resource": "module.s3_encryption[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_LOGGING_DISABLED",
+      "control": {
+        "id": "S3_LOGGING_DISABLED",
+        "title": "S3 buckets should have access logging enabled",
+        "domain": "storage_visibility",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16"
+          ],
+          "soc2": [
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable access logging for S3 buckets where access monitoring is required."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0090",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Bucket does not have versioning enabled",
+      "resource": "module.s3_public[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_VERSIONING_DISABLED",
+      "control": {
+        "id": "S3_VERSIONING_DISABLED",
+        "title": "S3 bucket versioning should be enabled",
+        "domain": "storage_resilience",
+        "category": "resilience",
+        "frameworks": {
+          "iso27001": [
+            "A.8.13",
+            "A.5.30"
+          ],
+          "soc2": [
+            "A1.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable versioning on S3 buckets that store persistent or recoverable data."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0090",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Bucket does not have versioning enabled",
+      "resource": "module.s3_encryption[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_VERSIONING_DISABLED",
+      "control": {
+        "id": "S3_VERSIONING_DISABLED",
+        "title": "S3 bucket versioning should be enabled",
+        "domain": "storage_resilience",
+        "category": "resilience",
+        "frameworks": {
+          "iso27001": [
+            "A.8.13",
+            "A.5.30"
+          ],
+          "soc2": [
+            "A1.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable versioning on S3 buckets that store persistent or recoverable data."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0132",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Bucket does not encrypt data with a customer managed key.",
+      "resource": "module.s3_public[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_ENCRYPTION_MISSING",
+      "control": {
+        "id": "S3_ENCRYPTION_MISSING",
+        "title": "S3 buckets should use server-side encryption",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add server-side encryption configuration for each S3 bucket."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0132",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Bucket does not encrypt data with a customer managed key.",
+      "resource": "module.s3_encryption[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_ENCRYPTION_MISSING",
+      "control": {
+        "id": "S3_ENCRYPTION_MISSING",
+        "title": "S3 buckets should use server-side encryption",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add server-side encryption configuration for each S3 bucket."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0091",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "No public access block so not ignoring public acls",
+      "resource": "module.s3_public[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0091",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "No public access block so not ignoring public acls",
+      "resource": "module.s3_encryption[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0092",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Bucket has a public ACL: 'public-read'.",
+      "resource": "module.s3_public[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0093",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "No public access block so not restricting public buckets",
+      "resource": "module.s3_public[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0093",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "No public access block so not restricting public buckets",
+      "resource": "module.s3_encryption[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    }
+  ],
+  "unmapped_findings": [
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_8",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure all data stored in the Launch configuration or instance Elastic Blocks Store is securely encrypted",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_135",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure that EC2 is EBS optimized",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_126",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure that detailed monitoring is enabled for EC2 instances",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_232",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure no NACL allow ingress from 0.0.0.0:0 to port 22",
+      "resource": "module.vpc_permissive_network_acl[0].aws_network_acl.permissive",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_231",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure no NACL allow ingress from 0.0.0.0:0 to port 3389",
+      "resource": "module.vpc_permissive_network_acl[0].aws_network_acl.permissive",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_230",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure no NACL allow ingress from 0.0.0.0:0 to port 20",
+      "resource": "module.vpc_permissive_network_acl[0].aws_network_acl.permissive",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_229",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure no NACL allow ingress from 0.0.0.0:0 to port 21",
+      "resource": "module.vpc_permissive_network_acl[0].aws_network_acl.permissive",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_12",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure the default security group of every VPC restricts all traffic",
+      "resource": "module.vpc_permissive_network_acl[0].aws_vpc.scenario",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_6",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure that S3 bucket has a Public Access block",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_6",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure that S3 bucket has a Public Access block",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_20",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "S3 Bucket has an ACL defined which allows public READ access.",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_1",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure that all NACL are attached to subnets",
+      "resource": "module.vpc_permissive_network_acl[0].aws_network_acl.permissive",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_41",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure an IAM role is attached to EC2 instance",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0178",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "VPC Flow Logs is not enabled for VPC ",
+      "resource": "module.vpc_permissive_network_acl[0]",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0094",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Bucket does not have a corresponding public access block.",
+      "resource": "module.s3_public[0]",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0094",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Bucket does not have a corresponding public access block.",
+      "resource": "module.s3_encryption[0]",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    }
+  ],
+  "findings": [
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_8",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure all data stored in the Launch configuration or instance Elastic Blocks Store is securely encrypted",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_79",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Ensure Instance Metadata Service Version 1 is not enabled",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "EC2_MISSING_IMDSV2",
+      "control": {
+        "id": "EC2_MISSING_IMDSV2",
+        "title": "EC2 instances must enforce IMDSv2",
+        "domain": "instance_hardening",
+        "category": "compute_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.9",
+            "A.8.20"
+          ],
+          "soc2": [
+            "CC6.6",
+            "CC7.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Set metadata_options.http_tokens to required on EC2 instances."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_135",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure that EC2 is EBS optimized",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_126",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure that detailed monitoring is enabled for EC2 instances",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_24",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+      "resource": "module.ec2_openssh[0].aws_security_group.open_ssh",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "EC2_OPEN_SSH",
+      "control": {
+        "id": "EC2_OPEN_SSH",
+        "title": "Security groups must not allow public SSH access",
+        "domain": "compute_security",
+        "category": "network_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.20",
+            "A.8.21"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Restrict SSH ingress to approved administrative networks or remove the rule entirely."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_382",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1",
+      "resource": "module.ec2_openssh[0].aws_security_group.open_ssh",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "EC2_PUBLIC_EGRESS",
+      "control": {
+        "id": "EC2_PUBLIC_EGRESS",
+        "title": "Security groups should not allow unrestricted public egress",
+        "domain": "egress_control",
+        "category": "network_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.20",
+            "A.8.21"
+          ],
+          "soc2": [
+            "CC6.6"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Restrict security group egress to only approved destinations and ports."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_232",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure no NACL allow ingress from 0.0.0.0:0 to port 22",
+      "resource": "module.vpc_permissive_network_acl[0].aws_network_acl.permissive",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_231",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure no NACL allow ingress from 0.0.0.0:0 to port 3389",
+      "resource": "module.vpc_permissive_network_acl[0].aws_network_acl.permissive",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_230",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure no NACL allow ingress from 0.0.0.0:0 to port 20",
+      "resource": "module.vpc_permissive_network_acl[0].aws_network_acl.permissive",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_229",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure no NACL allow ingress from 0.0.0.0:0 to port 21",
+      "resource": "module.vpc_permissive_network_acl[0].aws_network_acl.permissive",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_62",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure S3 buckets should have event notifications enabled",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_NOTIFICATIONS_DISABLED",
+      "control": {
+        "id": "S3_NOTIFICATIONS_DISABLED",
+        "title": "S3 buckets should have event notifications enabled",
+        "domain": "storage_visibility",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16"
+          ],
+          "soc2": [
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Configure S3 bucket notifications for relevant events to an approved destination."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_62",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure S3 buckets should have event notifications enabled",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_NOTIFICATIONS_DISABLED",
+      "control": {
+        "id": "S3_NOTIFICATIONS_DISABLED",
+        "title": "S3 buckets should have event notifications enabled",
+        "domain": "storage_visibility",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16"
+          ],
+          "soc2": [
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Configure S3 bucket notifications for relevant events to an approved destination."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_5",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that Security Groups are attached to another resource",
+      "resource": "module.ec2_openssh[0].aws_security_group.open_ssh",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "SECURITY_GROUP_UNUSED",
+      "control": {
+        "id": "SECURITY_GROUP_UNUSED",
+        "title": "Security groups should be attached to a resource",
+        "domain": "resource_management",
+        "category": "network_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.5.15"
+          ],
+          "soc2": [
+            "CC6.6"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove unused security groups or ensure they are attached to an active resource."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_11",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Ensure VPC flow logging is enabled in all VPCs",
+      "resource": "module.vpc_permissive_network_acl[0].aws_vpc.scenario",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "VPC_FLOW_LOGS_MISSING",
+      "control": {
+        "id": "VPC_FLOW_LOGS_MISSING",
+        "title": "VPCs should have flow logs enabled",
+        "domain": "network_visibility",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16"
+          ],
+          "soc2": [
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable VPC flow logs for each managed VPC."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_12",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure the default security group of every VPC restricts all traffic",
+      "resource": "module.vpc_permissive_network_acl[0].aws_vpc.scenario",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_6",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure that S3 bucket has a Public Access block",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_6",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure that S3 bucket has a Public Access block",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_20",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "S3 Bucket has an ACL defined which allows public READ access.",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_1",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure that all NACL are attached to subnets",
+      "resource": "module.vpc_permissive_network_acl[0].aws_network_acl.permissive",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_145",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Ensure that S3 buckets are encrypted with KMS by default",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_KMS_ENCRYPTION_REQUIRED",
+      "control": {
+        "id": "S3_KMS_ENCRYPTION_REQUIRED",
+        "title": "S3 buckets should use KMS-backed server-side encryption",
+        "domain": "storage_encryption",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Configure S3 bucket encryption to use an approved KMS key."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_145",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Ensure that S3 buckets are encrypted with KMS by default",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_KMS_ENCRYPTION_REQUIRED",
+      "control": {
+        "id": "S3_KMS_ENCRYPTION_REQUIRED",
+        "title": "S3 buckets should use KMS-backed server-side encryption",
+        "domain": "storage_encryption",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Configure S3 bucket encryption to use an approved KMS key."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_144",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that S3 bucket has cross-region replication enabled",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_REPLICATION_DISABLED",
+      "control": {
+        "id": "S3_REPLICATION_DISABLED",
+        "title": "S3 bucket replication should be enabled",
+        "domain": "storage_resilience",
+        "category": "resilience",
+        "frameworks": {
+          "iso27001": [
+            "A.8.13",
+            "A.5.30"
+          ],
+          "soc2": [
+            "A1.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable cross-region replication for S3 buckets containing critical data."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_144",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that S3 bucket has cross-region replication enabled",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_REPLICATION_DISABLED",
+      "control": {
+        "id": "S3_REPLICATION_DISABLED",
+        "title": "S3 bucket replication should be enabled",
+        "domain": "storage_resilience",
+        "category": "resilience",
+        "frameworks": {
+          "iso27001": [
+            "A.8.13",
+            "A.5.30"
+          ],
+          "soc2": [
+            "A1.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable cross-region replication for S3 buckets containing critical data."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_18",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Ensure the S3 bucket has access logging enabled",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_LOGGING_DISABLED",
+      "control": {
+        "id": "S3_LOGGING_DISABLED",
+        "title": "S3 buckets should have access logging enabled",
+        "domain": "storage_visibility",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16"
+          ],
+          "soc2": [
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable access logging for S3 buckets where access monitoring is required."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_18",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Ensure the S3 bucket has access logging enabled",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_LOGGING_DISABLED",
+      "control": {
+        "id": "S3_LOGGING_DISABLED",
+        "title": "S3 buckets should have access logging enabled",
+        "domain": "storage_visibility",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16"
+          ],
+          "soc2": [
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable access logging for S3 buckets where access monitoring is required."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_41",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure an IAM role is attached to EC2 instance",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_21",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Ensure all data stored in the S3 bucket have versioning enabled",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_VERSIONING_DISABLED",
+      "control": {
+        "id": "S3_VERSIONING_DISABLED",
+        "title": "S3 bucket versioning should be enabled",
+        "domain": "storage_resilience",
+        "category": "resilience",
+        "frameworks": {
+          "iso27001": [
+            "A.8.13",
+            "A.5.30"
+          ],
+          "soc2": [
+            "A1.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable versioning on S3 buckets that store persistent or recoverable data."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_21",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Ensure all data stored in the S3 bucket have versioning enabled",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_VERSIONING_DISABLED",
+      "control": {
+        "id": "S3_VERSIONING_DISABLED",
+        "title": "S3 bucket versioning should be enabled",
+        "domain": "storage_resilience",
+        "category": "resilience",
+        "frameworks": {
+          "iso27001": [
+            "A.8.13",
+            "A.5.30"
+          ],
+          "soc2": [
+            "A1.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable versioning on S3 buckets that store persistent or recoverable data."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_61",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that an S3 bucket has a lifecycle configuration",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_LIFECYCLE_DISABLED",
+      "control": {
+        "id": "S3_LIFECYCLE_DISABLED",
+        "title": "S3 buckets should have a lifecycle configuration",
+        "domain": "storage_resilience",
+        "category": "resilience",
+        "frameworks": {
+          "iso27001": [
+            "A.8.13"
+          ],
+          "soc2": [
+            "C1.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add a lifecycle configuration to S3 buckets to manage data retention and transitions."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_61",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that an S3 bucket has a lifecycle configuration",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_LIFECYCLE_DISABLED",
+      "control": {
+        "id": "S3_LIFECYCLE_DISABLED",
+        "title": "S3 buckets should have a lifecycle configuration",
+        "domain": "storage_resilience",
+        "category": "resilience",
+        "frameworks": {
+          "iso27001": [
+            "A.8.13"
+          ],
+          "soc2": [
+            "C1.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add a lifecycle configuration to S3 buckets to manage data retention and transitions."
+      }
+    },
+    {
+      "tool": "opa",
+      "source": "policies.terraform.aws_ec2",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "EC2 instance module.ec2_imdsv2[0].aws_instance.bad_instance does not enforce IMDSv2 (http_tokens must be 'required')",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "mapped": true,
+      "mapping_method": "control_id_prefix",
+      "control_id": "EC2_MISSING_IMDSV2",
+      "control": {
+        "id": "EC2_MISSING_IMDSV2",
+        "title": "EC2 instances must enforce IMDSv2",
+        "domain": "instance_hardening",
+        "category": "compute_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.9",
+            "A.8.20"
+          ],
+          "soc2": [
+            "CC6.6",
+            "CC7.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Set metadata_options.http_tokens to required on EC2 instances."
+      }
+    },
+    {
+      "tool": "opa",
+      "source": "policies.terraform.aws_ec2",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "EC2 instance module.ec2_imdsv2[0].aws_instance.bad_instance is missing mandatory tags: {\"CostCenter\", \"Environment\", \"Owner\"}",
+      "resource": "module.ec2_imdsv2[0].aws_instance.bad_instance",
+      "mapped": true,
+      "mapping_method": "control_id_prefix",
+      "control_id": "EC2_MISSING_TAGS",
+      "control": {
+        "id": "EC2_MISSING_TAGS",
+        "title": "EC2 instances should include mandatory governance tags",
+        "domain": "asset_management",
+        "category": "governance",
+        "frameworks": {
+          "iso27001": [
+            "A.5.9"
+          ],
+          "soc2": [
+            "CC6.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add the required governance tags to each EC2 instance definition."
+      }
+    },
+    {
+      "tool": "opa",
+      "source": "policies.terraform.aws_ec2",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Security group module.ec2_openssh[0].aws_security_group.open_ssh allows SSH (22) from the internet",
+      "resource": "module.ec2_openssh[0].aws_security_group.open_ssh",
+      "mapped": true,
+      "mapping_method": "control_id_prefix",
+      "control_id": "EC2_OPEN_SSH",
+      "control": {
+        "id": "EC2_OPEN_SSH",
+        "title": "Security groups must not allow public SSH access",
+        "domain": "compute_security",
+        "category": "network_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.20",
+            "A.8.21"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Restrict SSH ingress to approved administrative networks or remove the rule entirely."
+      }
+    },
+    {
+      "tool": "opa",
+      "source": "policies.terraform.aws_s3",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "S3 bucket module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket is not encrypted",
+      "resource": "module.s3_encryption[0].aws_s3_bucket.unencrypted_bucket",
+      "mapped": true,
+      "mapping_method": "control_id_prefix",
+      "control_id": "S3_ENCRYPTION_MISSING",
+      "control": {
+        "id": "S3_ENCRYPTION_MISSING",
+        "title": "S3 buckets should use server-side encryption",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add server-side encryption configuration for each S3 bucket."
+      }
+    },
+    {
+      "tool": "opa",
+      "source": "policies.terraform.aws_s3",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "S3 bucket module.s3_public[0].aws_s3_bucket.public_bucket is not encrypted",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": true,
+      "mapping_method": "control_id_prefix",
+      "control_id": "S3_ENCRYPTION_MISSING",
+      "control": {
+        "id": "S3_ENCRYPTION_MISSING",
+        "title": "S3 buckets should use server-side encryption",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add server-side encryption configuration for each S3 bucket."
+      }
+    },
+    {
+      "tool": "opa",
+      "source": "policies.terraform.aws_s3",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "S3 bucket module.s3_public[0].aws_s3_bucket.public_bucket is public",
+      "resource": "module.s3_public[0].aws_s3_bucket.public_bucket",
+      "mapped": true,
+      "mapping_method": "control_id_prefix",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "opa",
+      "source": "policies.terraform.aws_vpc",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Network ACL module.vpc_permissive_network_acl[0].aws_network_acl.permissive allows unrestricted ingress from the internet",
+      "resource": "module.vpc_permissive_network_acl[0].aws_network_acl.permissive",
+      "mapped": true,
+      "mapping_method": "control_id_prefix",
+      "control_id": "NETWORK_ACL_UNRESTRICTED_INGRESS",
+      "control": {
+        "id": "NETWORK_ACL_UNRESTRICTED_INGRESS",
+        "title": "Network ACLs must not allow unrestricted ingress",
+        "domain": "network_hardening",
+        "category": "network_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.20",
+            "A.8.21"
+          ],
+          "soc2": [
+            "CC6.6"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Restrict NACL ingress rules to approved CIDR ranges and required ports only."
+      }
+    },
+    {
+      "tool": "opa",
+      "source": "policies.terraform.aws_vpc",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "VPC module.vpc_permissive_network_acl[0].aws_vpc.scenario does not have Flow Logs enabled",
+      "resource": "module.vpc_permissive_network_acl[0].aws_vpc.scenario",
+      "mapped": true,
+      "mapping_method": "control_id_prefix",
+      "control_id": "VPC_FLOW_LOGS_MISSING",
+      "control": {
+        "id": "VPC_FLOW_LOGS_MISSING",
+        "title": "VPCs should have flow logs enabled",
+        "domain": "network_visibility",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16"
+          ],
+          "soc2": [
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable VPC flow logs for each managed VPC."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0124",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Security group rule does not have a description.",
+      "resource": "module.ec2_openssh[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "EC2_SECURITY_GROUP_RULE_DESCRIPTION",
+      "control": {
+        "id": "EC2_SECURITY_GROUP_RULE_DESCRIPTION",
+        "title": "Security group rules should include descriptions",
+        "domain": "change_clarity",
+        "category": "governance",
+        "frameworks": {
+          "iso27001": [
+            "A.5.37"
+          ],
+          "soc2": [
+            "CC6.6",
+            "CC8.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add clear descriptions to all ingress and egress security group rules."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0124",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Security group rule does not have a description.",
+      "resource": "module.ec2_openssh[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "EC2_SECURITY_GROUP_RULE_DESCRIPTION",
+      "control": {
+        "id": "EC2_SECURITY_GROUP_RULE_DESCRIPTION",
+        "title": "Security group rules should include descriptions",
+        "domain": "change_clarity",
+        "category": "governance",
+        "frameworks": {
+          "iso27001": [
+            "A.5.37"
+          ],
+          "soc2": [
+            "CC6.6",
+            "CC8.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add clear descriptions to all ingress and egress security group rules."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0131",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Root block device is not encrypted.",
+      "resource": "module.ec2_imdsv2[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "EC2_ROOT_VOLUME_UNENCRYPTED",
+      "control": {
+        "id": "EC2_ROOT_VOLUME_UNENCRYPTED",
+        "title": "EC2 root volumes should be encrypted",
+        "domain": "storage_encryption",
+        "category": "compute_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable encryption on root block devices for EC2 instances."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0028",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Instance does not require IMDS access to require a token",
+      "resource": "module.ec2_imdsv2[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "EC2_MISSING_IMDSV2",
+      "control": {
+        "id": "EC2_MISSING_IMDSV2",
+        "title": "EC2 instances must enforce IMDSv2",
+        "domain": "instance_hardening",
+        "category": "compute_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.9",
+            "A.8.20"
+          ],
+          "soc2": [
+            "CC6.6",
+            "CC7.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Set metadata_options.http_tokens to required on EC2 instances."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0104",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Security group rule allows egress to multiple public internet addresses.",
+      "resource": "module.ec2_openssh[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "EC2_PUBLIC_EGRESS",
+      "control": {
+        "id": "EC2_PUBLIC_EGRESS",
+        "title": "Security groups should not allow unrestricted public egress",
+        "domain": "egress_control",
+        "category": "network_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.20",
+            "A.8.21"
+          ],
+          "soc2": [
+            "CC6.6"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Restrict security group egress to only approved destinations and ports."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0107",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Security group rule allows ingress from public internet.",
+      "resource": "module.ec2_openssh[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "EC2_OPEN_SSH",
+      "control": {
+        "id": "EC2_OPEN_SSH",
+        "title": "Security groups must not allow public SSH access",
+        "domain": "compute_security",
+        "category": "network_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.20",
+            "A.8.21"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Restrict SSH ingress to approved administrative networks or remove the rule entirely."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0178",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "VPC Flow Logs is not enabled for VPC ",
+      "resource": "module.vpc_permissive_network_acl[0]",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0086",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "No public access block so not blocking public acls",
+      "resource": "module.s3_public[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0086",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "No public access block so not blocking public acls",
+      "resource": "module.s3_encryption[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0087",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "No public access block so not blocking public policies",
+      "resource": "module.s3_public[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0087",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "No public access block so not blocking public policies",
+      "resource": "module.s3_encryption[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0088",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Bucket does not have encryption enabled",
+      "resource": "module.s3_public[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_ENCRYPTION_MISSING",
+      "control": {
+        "id": "S3_ENCRYPTION_MISSING",
+        "title": "S3 buckets should use server-side encryption",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add server-side encryption configuration for each S3 bucket."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0088",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Bucket does not have encryption enabled",
+      "resource": "module.s3_encryption[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_ENCRYPTION_MISSING",
+      "control": {
+        "id": "S3_ENCRYPTION_MISSING",
+        "title": "S3 buckets should use server-side encryption",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add server-side encryption configuration for each S3 bucket."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0089",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Bucket does not have logging enabled",
+      "resource": "module.s3_public[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_LOGGING_DISABLED",
+      "control": {
+        "id": "S3_LOGGING_DISABLED",
+        "title": "S3 buckets should have access logging enabled",
+        "domain": "storage_visibility",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16"
+          ],
+          "soc2": [
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable access logging for S3 buckets where access monitoring is required."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0089",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Bucket does not have logging enabled",
+      "resource": "module.s3_encryption[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_LOGGING_DISABLED",
+      "control": {
+        "id": "S3_LOGGING_DISABLED",
+        "title": "S3 buckets should have access logging enabled",
+        "domain": "storage_visibility",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16"
+          ],
+          "soc2": [
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable access logging for S3 buckets where access monitoring is required."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0090",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Bucket does not have versioning enabled",
+      "resource": "module.s3_public[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_VERSIONING_DISABLED",
+      "control": {
+        "id": "S3_VERSIONING_DISABLED",
+        "title": "S3 bucket versioning should be enabled",
+        "domain": "storage_resilience",
+        "category": "resilience",
+        "frameworks": {
+          "iso27001": [
+            "A.8.13",
+            "A.5.30"
+          ],
+          "soc2": [
+            "A1.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable versioning on S3 buckets that store persistent or recoverable data."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0090",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Bucket does not have versioning enabled",
+      "resource": "module.s3_encryption[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_VERSIONING_DISABLED",
+      "control": {
+        "id": "S3_VERSIONING_DISABLED",
+        "title": "S3 bucket versioning should be enabled",
+        "domain": "storage_resilience",
+        "category": "resilience",
+        "frameworks": {
+          "iso27001": [
+            "A.8.13",
+            "A.5.30"
+          ],
+          "soc2": [
+            "A1.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable versioning on S3 buckets that store persistent or recoverable data."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0132",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Bucket does not encrypt data with a customer managed key.",
+      "resource": "module.s3_public[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_ENCRYPTION_MISSING",
+      "control": {
+        "id": "S3_ENCRYPTION_MISSING",
+        "title": "S3 buckets should use server-side encryption",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add server-side encryption configuration for each S3 bucket."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0132",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Bucket does not encrypt data with a customer managed key.",
+      "resource": "module.s3_encryption[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_ENCRYPTION_MISSING",
+      "control": {
+        "id": "S3_ENCRYPTION_MISSING",
+        "title": "S3 buckets should use server-side encryption",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add server-side encryption configuration for each S3 bucket."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0091",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "No public access block so not ignoring public acls",
+      "resource": "module.s3_public[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0091",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "No public access block so not ignoring public acls",
+      "resource": "module.s3_encryption[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0092",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "Bucket has a public ACL: 'public-read'.",
+      "resource": "module.s3_public[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0093",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "No public access block so not restricting public buckets",
+      "resource": "module.s3_public[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0093",
+      "severity": "HIGH",
+      "severity_source": "metadata",
+      "message": "No public access block so not restricting public buckets",
+      "resource": "module.s3_encryption[0]",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_PUBLIC_ACCESS",
+      "control": {
+        "id": "S3_PUBLIC_ACCESS",
+        "title": "S3 buckets must not be publicly accessible",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.12",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC6.6",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove public ACLs and enforce private bucket access patterns."
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0094",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Bucket does not have a corresponding public access block.",
+      "resource": "module.s3_public[0]",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0094",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Bucket does not have a corresponding public access block.",
+      "resource": "module.s3_encryption[0]",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule."
+    }
+  ],
+  "excepted_findings": []
+}

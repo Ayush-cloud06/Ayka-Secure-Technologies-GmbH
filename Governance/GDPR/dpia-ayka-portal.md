@@ -58,7 +58,7 @@ Two criteria are met (3 and 7), a third partly. DSK list (Datenschutzkonferenz l
 | Recipients | AWS as processor (SUP-01). Security staff. Authorities on lawful request |
 | Retention | Proposed 365 days for selected logs; CloudTrail longer, under proportionality review. Not approved |
 | Transfers | None intended; `eu-central-1`. Remote support access: [transfer assessment](data-flow-and-transfer-assessment.md) |
-| Technology | Logs are encrypted and gated in the plan ([TOMs](technical-and-organization-measures/encryption-logging-backup-toms.md)). Nothing is delivered |
+| Technology | Logs are encrypted and gated in the plan ([TOMs](technical-and-organisational-measures/encryption-logging-backup-toms.md)). Nothing is delivered |
 
 ## 4. Necessity and proportionality (Art. 35(7)(b))
 
@@ -87,7 +87,7 @@ Likelihood and severity are judged on a three-step scale (low, medium, high) for
 
 | Risk | Measure | Status of the measure | Residual |
 |---|---|---|---|
-| R1 | Access to the log archive limited to security roles; encryption with managed keys; plan checks | Planned (design-only); encryption and logging settings Implemented (plan check only) in the [TOMs](technical-and-organization-measures/encryption-logging-backup-toms.md) | Low once the archive exists and an access review has run |
+| R1 | Access to the log archive limited to security roles; encryption with managed keys; plan checks | Planned (design-only); encryption and logging settings Implemented (plan check only) in the [TOMs](technical-and-organisational-measures/encryption-logging-backup-toms.md) | Low once the archive exists and an access review has run |
 | R2 | Written purpose limit in the [logging standard](../policies/logging-and-monitoring-standard.md) and both notices; review of a named person's activity only with a recorded trigger; staff representatives consulted if they exist | Designed. No review trigger log | Medium until a trigger log exists, then low |
 | R3 | Retention per source approved before collection; lifecycle expiry; deletion tested | Planned. Retention not approved. Log bucket expiry exists in the design; noncurrent-version expiry is missing | Medium until approved and tested |
 | R4 | Minimised fields; no precise geolocation from IP in the review tool | Designed | Low |

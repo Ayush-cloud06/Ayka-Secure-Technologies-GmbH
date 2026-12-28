@@ -50,7 +50,7 @@ Each row uses the run and two artifacts above. The first report column names the
 | `S3_KMS_ENCRYPTION_REQUIRED` | A.8.24 | checkov: CKV_AWS_145 | `output/checkov-result.json` | 0 | 1 | 2 |
 | `ALB_WAF_PROTECTION_REQUIRED` | A.8.20, A.8.21 | checkov: CKV2_AWS_28 | `output/checkov-result.json` | 0 | 0 | 0 |
 | `ALB_TLS_ENFORCEMENT` | A.8.20, A.8.21, A.8.24 | checkov: CKV_AWS_2; checkov: CKV_AWS_103; checkov: CKV2_AWS_20 | `output/checkov-result.json` | 0 | 0 | 0 |
-| `IAM_WILDCARD_POLICY` | A.8.2, A.8.3 | opa: IAM_WILDCARD_POLICY; checkov: CKV_AWS_62; checkov: CKV_AWS_63 | `output/opa-result.json` | 0 | 0 | 0 |
+| `IAM_WILDCARD_POLICY` | A.8.2, A.8.3 | opa: IAM_WILDCARD_POLICY; checkov: CKV_AWS_62; checkov: CKV_AWS_63; tfsec: AVD-AWS-0057 (mapped 2026-12-28) | `output/opa-result.json` | 0 | 0 | 0 |
 | `IAM_INLINE_POLICY_USAGE` | A.8.2 | opa: IAM_INLINE_POLICY_USAGE | `output/opa-result.json` | 0 | 0 | 0 |
 | `IAM_USER_PROHIBITED` | A.5.17, A.8.2 | opa: IAM_USER_PROHIBITED | `output/opa-result.json` | 0 | 0 | 0 |
 | `IAM_USER_MFA_MISSING` | A.8.5 | opa: IAM_USER_MFA_MISSING | `output/opa-result.json` | 0 | 0 | 0 |
