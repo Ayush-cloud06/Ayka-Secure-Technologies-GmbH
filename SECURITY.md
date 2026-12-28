@@ -18,4 +18,4 @@ Only the current `main` branch is maintained.
 
 ## Known history
 
-Entra bootstrap passwords were committed in the past and remain in public Git history (risk RISK-001). They were removed from the current tree on 2026-09-28. Reports about those values are already known.
+Entra bootstrap passwords were committed in the past and remain in public Git history (risk RISK-001). They were removed from the current tree on 2026-09-28. The repository owner confirmed on 2026-12-28 that the old Entra users have been deleted. Reports about those values are already known.
