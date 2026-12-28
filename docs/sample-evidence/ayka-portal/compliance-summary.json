@@ -1,0 +1,1028 @@
+{
+  "schema_version": "2.2",
+  "scan_mode": "plan",
+  "workload_dir": "Internal-IT/workloads/ayka-portal",
+  "tools_not_run": {},
+  "decision": "pass",
+  "approval_required": false,
+  "decision_basis": {
+    "high_findings": 0,
+    "medium_findings": 0,
+    "low_findings": 6,
+    "unmapped_findings": 0,
+    "excepted_findings": 15
+  },
+  "totals": {
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 6
+  },
+  "by_tool": {
+    "checkov": {
+      "totals": {
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 6
+      },
+      "total_findings": 6,
+      "mapped_findings": 6,
+      "unmapped_findings": 0,
+      "excepted_findings": 10
+    },
+    "opa": {
+      "totals": {
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0
+      },
+      "total_findings": 0,
+      "mapped_findings": 0,
+      "unmapped_findings": 0
+    },
+    "tfsec": {
+      "totals": {
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0
+      },
+      "total_findings": 0,
+      "mapped_findings": 0,
+      "unmapped_findings": 0,
+      "excepted_findings": 5
+    }
+  },
+  "by_control": {
+    "CLOUDWATCH_LOG_GROUP_KMS_ENCRYPTION": {
+      "title": "CloudWatch log groups should use KMS-backed encryption",
+      "frameworks": {
+        "iso27001": [
+          "A.8.15",
+          "A.8.16",
+          "A.8.24"
+        ],
+        "soc2": [
+          "CC6.1",
+          "CC7.2"
+        ]
+      },
+      "severity": "LOW",
+      "total_findings": 3,
+      "tools": [
+        "checkov"
+      ],
+      "resources": [
+        "module.compute.aws_cloudwatch_log_group.ecs",
+        "module.compute.aws_cloudwatch_log_group.waf",
+        "module.networking.aws_cloudwatch_log_group.vpc_flow_logs"
+      ]
+    },
+    "RDS_PERFORMANCE_INSIGHTS_ENCRYPTION": {
+      "title": "RDS Performance Insights should use KMS-backed encryption",
+      "frameworks": {
+        "iso27001": [
+          "A.8.24"
+        ],
+        "soc2": [
+          "CC6.1"
+        ]
+      },
+      "severity": "LOW",
+      "total_findings": 1,
+      "tools": [
+        "checkov"
+      ],
+      "resources": [
+        "module.database.aws_db_instance.this"
+      ]
+    },
+    "SECRETS_MANAGER_CMK_ENCRYPTION": {
+      "title": "Secrets Manager secrets should use a customer-managed KMS key",
+      "frameworks": {
+        "iso27001": [
+          "A.8.24"
+        ],
+        "soc2": [
+          "CC6.1"
+        ]
+      },
+      "severity": "LOW",
+      "total_findings": 1,
+      "tools": [
+        "checkov"
+      ],
+      "resources": [
+        "module.database.aws_secretsmanager_secret.db"
+      ]
+    },
+    "SNS_TOPIC_KMS_ENCRYPTION": {
+      "title": "SNS topics should use KMS-backed encryption",
+      "frameworks": {
+        "iso27001": [
+          "A.8.24"
+        ],
+        "soc2": [
+          "CC6.1"
+        ]
+      },
+      "severity": "LOW",
+      "total_findings": 1,
+      "tools": [
+        "checkov"
+      ],
+      "resources": [
+        "module.storage.aws_sns_topic.bucket_events"
+      ]
+    }
+  },
+  "metadata_coverage": {
+    "description": "Share of reported findings that map to a control. It is not detection coverage: a problem no scanner reports never enters the denominator.",
+    "total_findings": 6,
+    "mapped_findings": 6,
+    "unmapped_findings": 0,
+    "findings_mapped_percentage": 100.0,
+    "mapped_percentage": 100.0,
+    "by_tool": {
+      "checkov": {
+        "total_findings": 6,
+        "mapped_findings": 6,
+        "unmapped_findings": 0,
+        "findings_mapped_percentage": 100.0,
+        "mapped_percentage": 100.0
+      },
+      "opa": {
+        "total_findings": 0,
+        "mapped_findings": 0,
+        "unmapped_findings": 0,
+        "findings_mapped_percentage": null,
+        "mapped_percentage": 100.0
+      },
+      "tfsec": {
+        "total_findings": 0,
+        "mapped_findings": 0,
+        "unmapped_findings": 0,
+        "findings_mapped_percentage": null,
+        "mapped_percentage": 100.0
+      }
+    }
+  },
+  "distinct_totals": {
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 6
+  },
+  "distinct_findings": [
+    {
+      "issue": "CLOUDWATCH_LOG_GROUP_KMS_ENCRYPTION",
+      "resource": "module.compute.aws_cloudwatch_log_group.ecs",
+      "severity": "LOW",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "CLOUDWATCH_LOG_GROUP_KMS_ENCRYPTION",
+      "resource": "module.compute.aws_cloudwatch_log_group.waf",
+      "severity": "LOW",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "CLOUDWATCH_LOG_GROUP_KMS_ENCRYPTION",
+      "resource": "module.networking.aws_cloudwatch_log_group.vpc_flow_logs",
+      "severity": "LOW",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "RDS_PERFORMANCE_INSIGHTS_ENCRYPTION",
+      "resource": "module.database.aws_db_instance.this",
+      "severity": "LOW",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "SECRETS_MANAGER_CMK_ENCRYPTION",
+      "resource": "module.database.aws_secretsmanager_secret.db",
+      "severity": "LOW",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    },
+    {
+      "issue": "SNS_TOPIC_KMS_ENCRYPTION",
+      "resource": "module.storage.aws_sns_topic.bucket_events",
+      "severity": "LOW",
+      "tools": [
+        "checkov"
+      ],
+      "reports": 1
+    }
+  ],
+  "mapped_findings": [
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_158",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that CloudWatch Log Group is encrypted by KMS",
+      "resource": "module.compute.aws_cloudwatch_log_group.ecs",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "CLOUDWATCH_LOG_GROUP_KMS_ENCRYPTION",
+      "control": {
+        "id": "CLOUDWATCH_LOG_GROUP_KMS_ENCRYPTION",
+        "title": "CloudWatch log groups should use KMS-backed encryption",
+        "domain": "log_protection",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Set kms_key_id on CloudWatch log groups that retain security-relevant logs."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_158",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that CloudWatch Log Group is encrypted by KMS",
+      "resource": "module.compute.aws_cloudwatch_log_group.waf",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "CLOUDWATCH_LOG_GROUP_KMS_ENCRYPTION",
+      "control": {
+        "id": "CLOUDWATCH_LOG_GROUP_KMS_ENCRYPTION",
+        "title": "CloudWatch log groups should use KMS-backed encryption",
+        "domain": "log_protection",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Set kms_key_id on CloudWatch log groups that retain security-relevant logs."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_354",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure RDS Performance Insights are encrypted using KMS CMKs",
+      "resource": "module.database.aws_db_instance.this",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "RDS_PERFORMANCE_INSIGHTS_ENCRYPTION",
+      "control": {
+        "id": "RDS_PERFORMANCE_INSIGHTS_ENCRYPTION",
+        "title": "RDS Performance Insights should use KMS-backed encryption",
+        "domain": "database_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Configure RDS Performance Insights to use an approved KMS key for encryption."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_149",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that Secrets Manager secret is encrypted using KMS CMK",
+      "resource": "module.database.aws_secretsmanager_secret.db",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "SECRETS_MANAGER_CMK_ENCRYPTION",
+      "control": {
+        "id": "SECRETS_MANAGER_CMK_ENCRYPTION",
+        "title": "Secrets Manager secrets should use a customer-managed KMS key",
+        "domain": "secret_protection",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Configure each Secrets Manager secret to use an approved customer-managed KMS key."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_158",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that CloudWatch Log Group is encrypted by KMS",
+      "resource": "module.networking.aws_cloudwatch_log_group.vpc_flow_logs",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "CLOUDWATCH_LOG_GROUP_KMS_ENCRYPTION",
+      "control": {
+        "id": "CLOUDWATCH_LOG_GROUP_KMS_ENCRYPTION",
+        "title": "CloudWatch log groups should use KMS-backed encryption",
+        "domain": "log_protection",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Set kms_key_id on CloudWatch log groups that retain security-relevant logs."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_26",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure all data stored in the SNS topic is encrypted",
+      "resource": "module.storage.aws_sns_topic.bucket_events",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "SNS_TOPIC_KMS_ENCRYPTION",
+      "control": {
+        "id": "SNS_TOPIC_KMS_ENCRYPTION",
+        "title": "SNS topics should use KMS-backed encryption",
+        "domain": "event_protection",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Set kms_master_key_id on SNS topics that carry workload or operational events."
+      }
+    }
+  ],
+  "unmapped_findings": [],
+  "findings": [
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_158",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that CloudWatch Log Group is encrypted by KMS",
+      "resource": "module.compute.aws_cloudwatch_log_group.ecs",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "CLOUDWATCH_LOG_GROUP_KMS_ENCRYPTION",
+      "control": {
+        "id": "CLOUDWATCH_LOG_GROUP_KMS_ENCRYPTION",
+        "title": "CloudWatch log groups should use KMS-backed encryption",
+        "domain": "log_protection",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Set kms_key_id on CloudWatch log groups that retain security-relevant logs."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_158",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that CloudWatch Log Group is encrypted by KMS",
+      "resource": "module.compute.aws_cloudwatch_log_group.waf",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "CLOUDWATCH_LOG_GROUP_KMS_ENCRYPTION",
+      "control": {
+        "id": "CLOUDWATCH_LOG_GROUP_KMS_ENCRYPTION",
+        "title": "CloudWatch log groups should use KMS-backed encryption",
+        "domain": "log_protection",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Set kms_key_id on CloudWatch log groups that retain security-relevant logs."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_354",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure RDS Performance Insights are encrypted using KMS CMKs",
+      "resource": "module.database.aws_db_instance.this",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "RDS_PERFORMANCE_INSIGHTS_ENCRYPTION",
+      "control": {
+        "id": "RDS_PERFORMANCE_INSIGHTS_ENCRYPTION",
+        "title": "RDS Performance Insights should use KMS-backed encryption",
+        "domain": "database_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Configure RDS Performance Insights to use an approved KMS key for encryption."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_149",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that Secrets Manager secret is encrypted using KMS CMK",
+      "resource": "module.database.aws_secretsmanager_secret.db",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "SECRETS_MANAGER_CMK_ENCRYPTION",
+      "control": {
+        "id": "SECRETS_MANAGER_CMK_ENCRYPTION",
+        "title": "Secrets Manager secrets should use a customer-managed KMS key",
+        "domain": "secret_protection",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Configure each Secrets Manager secret to use an approved customer-managed KMS key."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_158",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that CloudWatch Log Group is encrypted by KMS",
+      "resource": "module.networking.aws_cloudwatch_log_group.vpc_flow_logs",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "CLOUDWATCH_LOG_GROUP_KMS_ENCRYPTION",
+      "control": {
+        "id": "CLOUDWATCH_LOG_GROUP_KMS_ENCRYPTION",
+        "title": "CloudWatch log groups should use KMS-backed encryption",
+        "domain": "log_protection",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16",
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Set kms_key_id on CloudWatch log groups that retain security-relevant logs."
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_26",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure all data stored in the SNS topic is encrypted",
+      "resource": "module.storage.aws_sns_topic.bucket_events",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "SNS_TOPIC_KMS_ENCRYPTION",
+      "control": {
+        "id": "SNS_TOPIC_KMS_ENCRYPTION",
+        "title": "SNS topics should use KMS-backed encryption",
+        "domain": "event_protection",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Set kms_master_key_id on SNS topics that carry workload or operational events."
+      }
+    }
+  ],
+  "excepted_findings": [
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_166",
+      "severity": "MEDIUM",
+      "severity_source": "scanner_default",
+      "message": "Ensure Backup Vault is encrypted at rest using KMS CMK",
+      "resource": "module.backup.aws_backup_vault.this",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule.",
+      "exception": {
+        "reason": "False positive in plan scans. The vault sets kms_key_arn to the workload key (modules/backup/main.tf), but the key ARN is unknown until apply, so Checkov sees no key.",
+        "owner": "Ayush-cloud06",
+        "expires": "2027-04-16"
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_5",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that Security Groups are attached to another resource",
+      "resource": "module.security.aws_security_group.alb",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "SECURITY_GROUP_UNUSED",
+      "control": {
+        "id": "SECURITY_GROUP_UNUSED",
+        "title": "Security groups should be attached to a resource",
+        "domain": "resource_management",
+        "category": "network_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.5.15"
+          ],
+          "soc2": [
+            "CC6.6"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove unused security groups or ensure they are attached to an active resource."
+      },
+      "exception": {
+        "reason": "False positive. The group is attached in another module (compute/alb.tf, compute/ecs.tf, compute/ec2.tf, database/main.tf); CKV2_AWS_5 only checks attachments inside the module that declares the group.",
+        "owner": "Ayush-cloud06",
+        "expires": "2027-02-19"
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_5",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that Security Groups are attached to another resource",
+      "resource": "module.security.aws_security_group.ec2",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "SECURITY_GROUP_UNUSED",
+      "control": {
+        "id": "SECURITY_GROUP_UNUSED",
+        "title": "Security groups should be attached to a resource",
+        "domain": "resource_management",
+        "category": "network_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.5.15"
+          ],
+          "soc2": [
+            "CC6.6"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove unused security groups or ensure they are attached to an active resource."
+      },
+      "exception": {
+        "reason": "False positive. The group is attached in another module (compute/alb.tf, compute/ecs.tf, compute/ec2.tf, database/main.tf); CKV2_AWS_5 only checks attachments inside the module that declares the group.",
+        "owner": "Ayush-cloud06",
+        "expires": "2027-02-19"
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_5",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that Security Groups are attached to another resource",
+      "resource": "module.security.aws_security_group.ecs",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "SECURITY_GROUP_UNUSED",
+      "control": {
+        "id": "SECURITY_GROUP_UNUSED",
+        "title": "Security groups should be attached to a resource",
+        "domain": "resource_management",
+        "category": "network_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.5.15"
+          ],
+          "soc2": [
+            "CC6.6"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove unused security groups or ensure they are attached to an active resource."
+      },
+      "exception": {
+        "reason": "False positive. The group is attached in another module (compute/alb.tf, compute/ecs.tf, compute/ec2.tf, database/main.tf); CKV2_AWS_5 only checks attachments inside the module that declares the group.",
+        "owner": "Ayush-cloud06",
+        "expires": "2027-02-19"
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_5",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that Security Groups are attached to another resource",
+      "resource": "module.security.aws_security_group.rds",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "SECURITY_GROUP_UNUSED",
+      "control": {
+        "id": "SECURITY_GROUP_UNUSED",
+        "title": "Security groups should be attached to a resource",
+        "domain": "resource_management",
+        "category": "network_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.5.15"
+          ],
+          "soc2": [
+            "CC6.6"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Remove unused security groups or ensure they are attached to an active resource."
+      },
+      "exception": {
+        "reason": "False positive. The group is attached in another module (compute/alb.tf, compute/ecs.tf, compute/ec2.tf, database/main.tf); CKV2_AWS_5 only checks attachments inside the module that declares the group.",
+        "owner": "Ayush-cloud06",
+        "expires": "2027-02-19"
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_145",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Ensure that S3 buckets are encrypted with KMS by default",
+      "resource": "module.storage.aws_s3_bucket.access_logs",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_KMS_ENCRYPTION_REQUIRED",
+      "control": {
+        "id": "S3_KMS_ENCRYPTION_REQUIRED",
+        "title": "S3 buckets should use KMS-backed server-side encryption",
+        "domain": "storage_encryption",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Configure S3 bucket encryption to use an approved KMS key."
+      },
+      "exception": {
+        "reason": "ALB access logs and S3 server access logs can only be delivered to a bucket encrypted with SSE-S3 (AES256), not SSE-KMS: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/enable-access-logging.html https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html The data bucket (aws_s3_bucket.this) still uses the workload KMS key.",
+        "owner": "Ayush-cloud06",
+        "expires": "2027-03-19"
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_76",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure AWS ALB attached WAFv2 WebACL is configured with AMR for Log4j Vulnerability",
+      "resource": "module.compute.aws_lb.app",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "WAF_LOG4J_PROTECTION",
+      "control": {
+        "id": "WAF_LOG4J_PROTECTION",
+        "title": "WAF should prevent Log4j message lookup exploitation",
+        "domain": "edge_protection",
+        "category": "application_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.20",
+            "A.8.21"
+          ],
+          "soc2": [
+            "CC7.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable the appropriate AWS Managed Rules for Log4j protection in the WAF Web ACL."
+      },
+      "exception": {
+        "reason": "The ALB's web ACL attaches AWSManagedRulesKnownBadInputsRuleSet, which carries the Log4j rules (compute/alb.tf); Checkov does not follow the separate aws_wafv2_web_acl_association to the ACL.",
+        "owner": "Ayush-cloud06",
+        "expires": "2027-02-05"
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_144",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that S3 bucket has cross-region replication enabled",
+      "resource": "module.storage.aws_s3_bucket.access_logs",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_REPLICATION_DISABLED",
+      "control": {
+        "id": "S3_REPLICATION_DISABLED",
+        "title": "S3 bucket replication should be enabled",
+        "domain": "storage_resilience",
+        "category": "resilience",
+        "frameworks": {
+          "iso27001": [
+            "A.8.13",
+            "A.5.30"
+          ],
+          "soc2": [
+            "A1.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable cross-region replication for S3 buckets containing critical data."
+      },
+      "exception": {
+        "reason": "Cross-region replication is out of scope for a single-region dev workload; versioning covers recovery (see the S3_REPLICATION_DISABLED rationale).",
+        "owner": "Ayush-cloud06",
+        "expires": "2027-03-31"
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV_AWS_144",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure that S3 bucket has cross-region replication enabled",
+      "resource": "module.storage.aws_s3_bucket.this",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_REPLICATION_DISABLED",
+      "control": {
+        "id": "S3_REPLICATION_DISABLED",
+        "title": "S3 bucket replication should be enabled",
+        "domain": "storage_resilience",
+        "category": "resilience",
+        "frameworks": {
+          "iso27001": [
+            "A.8.13",
+            "A.5.30"
+          ],
+          "soc2": [
+            "A1.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable cross-region replication for S3 buckets containing critical data."
+      },
+      "exception": {
+        "reason": "Cross-region replication is out of scope for a single-region dev workload; versioning covers recovery (see the S3_REPLICATION_DISABLED rationale).",
+        "owner": "Ayush-cloud06",
+        "expires": "2027-03-31"
+      }
+    },
+    {
+      "tool": "checkov",
+      "source": "CKV2_AWS_57",
+      "severity": "LOW",
+      "severity_source": "metadata",
+      "message": "Ensure Secrets Manager secrets should have automatic rotation enabled",
+      "resource": "module.database.aws_secretsmanager_secret.db",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "SECRETS_MANAGER_ROTATION_DISABLED",
+      "control": {
+        "id": "SECRETS_MANAGER_ROTATION_DISABLED",
+        "title": "Secrets Manager secrets should have automatic rotation enabled",
+        "domain": "secret_protection",
+        "category": "identity_security",
+        "frameworks": {
+          "iso27001": [
+            "A.5.17",
+            "A.8.2"
+          ],
+          "soc2": [
+            "CC6.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable automatic rotation for Secrets Manager secrets using an approved Lambda function."
+      },
+      "exception": {
+        "reason": "Rotation needs a rotation Lambda, which this plan-only dev workload does not deploy. Accepted for dev only; see the SECRETS_MANAGER_ROTATION_DISABLED rationale.",
+        "owner": "Ayush-cloud06",
+        "expires": "2027-01-08"
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0053",
+      "severity": "HIGH",
+      "severity_source": "scanner_default",
+      "message": "Load balancer is exposed publicly.",
+      "resource": "module.compute",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule.",
+      "exception": {
+        "reason": "The portal ALB is internet-facing by design (modules/compute/alb.tf:33). It sits behind WAF (aws_wafv2_web_acl_association.alb; CKV2_AWS_28 passes) and a TLS 1.2+ listener policy (alb.tf:71).",
+        "owner": "Ayush-cloud06",
+        "expires": "2027-02-12"
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0057",
+      "severity": "HIGH",
+      "severity_source": "scanner_default",
+      "message": "IAM policy document uses sensitive action 'logs:CreateLogGroup' on wildcarded resource '899a939b-8c4d-41ff-937e-7f9a55245180'",
+      "resource": "module.networking",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule.",
+      "exception": {
+        "reason": "The only wildcard is the log-stream suffix \":*\" on one named log group (modules/networking/main.tf:169-172), which the VPC flow-log service needs. tfsec cannot resolve the ARN at scan time and reports a placeholder.",
+        "owner": "Ayush-cloud06",
+        "expires": "2027-01-22"
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0057",
+      "severity": "HIGH",
+      "severity_source": "scanner_default",
+      "message": "IAM policy document uses sensitive action 'logs:CreateLogGroup' on wildcarded resource '899a939b-8c4d-41ff-937e-7f9a55245180'",
+      "resource": "module.networking",
+      "mapped": false,
+      "mapping_method": "scanner_default",
+      "unmapped_reason": "No control mapping entry matched this scanner rule.",
+      "exception": {
+        "reason": "The only wildcard is the log-stream suffix \":*\" on one named log group (modules/networking/main.tf:169-172), which the VPC flow-log service needs. tfsec cannot resolve the ARN at scan time and reports a placeholder.",
+        "owner": "Ayush-cloud06",
+        "expires": "2027-01-22"
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0089",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Bucket does not have logging enabled",
+      "resource": "module.storage",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_LOGGING_DISABLED",
+      "control": {
+        "id": "S3_LOGGING_DISABLED",
+        "title": "S3 buckets should have access logging enabled",
+        "domain": "storage_visibility",
+        "category": "logging_and_monitoring",
+        "frameworks": {
+          "iso27001": [
+            "A.8.15",
+            "A.8.16"
+          ],
+          "soc2": [
+            "CC7.2"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Enable access logging for S3 buckets where access monitoring is required."
+      },
+      "exception": {
+        "reason": "access_logs is the target bucket for server access logs (modules/storage/main.tf:22). Logging it into itself creates a log loop; the real fix is a separate log-archive bucket, which is out of scope for this workload.",
+        "owner": "Ayush-cloud06",
+        "expires": "2027-03-12"
+      }
+    },
+    {
+      "tool": "tfsec",
+      "source": "AVD-AWS-0132",
+      "severity": "MEDIUM",
+      "severity_source": "metadata",
+      "message": "Bucket does not encrypt data with a customer managed key.",
+      "resource": "module.storage",
+      "mapped": true,
+      "mapping_method": "policy_id",
+      "control_id": "S3_ENCRYPTION_MISSING",
+      "control": {
+        "id": "S3_ENCRYPTION_MISSING",
+        "title": "S3 buckets should use server-side encryption",
+        "domain": "storage_security",
+        "category": "data_security",
+        "frameworks": {
+          "iso27001": [
+            "A.8.24"
+          ],
+          "soc2": [
+            "CC6.1",
+            "C1.1"
+          ]
+        }
+      },
+      "remediation": {
+        "action": "Add server-side encryption configuration for each S3 bucket."
+      },
+      "exception": {
+        "reason": "Same SSE-S3 requirement for aws_s3_bucket.access_logs. tfsec names only the module, so this entry would also hide a customer-key gap on aws_s3_bucket.this; Checkov CKV_AWS_145 still checks that bucket by resource address.",
+        "owner": "Ayush-cloud06",
+        "expires": "2027-03-19"
+      }
+    }
+  ]
+}

@@ -58,9 +58,9 @@ The Customer is responsible for the lawfulness of its instructions and of its da
 
 Measures are those in the following documents. Status labels are Ayka's and are stated honestly; at the time of this draft nothing is deployed.
 
-- [Identity and access](technical-and-organization-measures/identity-and-access-toms.md)
-- [Segregation of duties](technical-and-organization-measures/segregation-of-duties.md)
-- [Encryption, logging and backup](technical-and-organization-measures/encryption-logging-backup-toms.md)
+- [Identity and access](technical-and-organisational-measures/identity-and-access-toms.md)
+- [Segregation of duties](technical-and-organisational-measures/segregation-of-duties.md)
+- [Encryption, logging and backup](technical-and-organisational-measures/encryption-logging-backup-toms.md)
 - [Data masking standard](../policies/data-masking-standard.md)
 - [Data protection policy](../policies/data-protection-policy.md)
 

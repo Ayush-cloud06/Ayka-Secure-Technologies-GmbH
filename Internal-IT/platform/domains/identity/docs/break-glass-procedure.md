@@ -14,7 +14,7 @@ This document outlines the procedural requirements for utilizing "Break-Glass" (
 The break-glass procedure is strictly reserved for "break-glass" scenarios where standard identity federation (Entra ID to AWS Identity Center) is unavailable, or a critical Tier 0 incident requires immediate, unfettered access to the AWS Organization management account.
 
 **Scope of Accounts:**
-* **Entra ID:** Dedicated Emergency Access Accounts (`emg-admin-1@aykasecure.com`) excluded from standard Conditional Access block policies.
+* **Entra ID:** Dedicated Emergency Access Accounts (`emg-admin-1@ayka.example`) excluded from standard Conditional Access block policies.
 * **AWS:** The `BreakGlassRole` located in the AWS Management Account.
 
 ## 2. Authorized Scenarios

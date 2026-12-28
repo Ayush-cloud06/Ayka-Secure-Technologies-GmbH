@@ -8,7 +8,7 @@
 | Authored | 2026-11-10 (real date) |
 | Scenario date | 2026-09-29, the day after [SIM-GDPR-002](SIM-GDPR-002-ropa-annual-review.md) |
 | Participants | EMP-004 (GDPR Lead, owner), EMP-021 (Compliance Officer, second reader; reports to EMP-004), EMP-016 (Supplier Risk Coordinator), EMP-002 (CISO), EMP-003 (Cloud Platform Engineer), EMP-013 (DevOps Engineer) |
-| Procedure exercised | [Processor and sub-processor register](../../../GDPR/processor-register.md) version 1.1, sections 2 to 4; the three TOM documents: [identity and access](../../../GDPR/technical-and-organization-measures/identity-and-access-toms.md) v2.1, [segregation of duties](../../../GDPR/technical-and-organization-measures/segregation-of-duties.md) v2.0, [encryption, logging, backup](../../../GDPR/technical-and-organization-measures/encryption-logging-backup-toms.md) v1.2 |
+| Procedure exercised | [Processor and sub-processor register](../../../GDPR/processor-register.md) version 1.1, sections 2 to 4; the three TOM documents: [identity and access](../../../GDPR/technical-and-organisational-measures/identity-and-access-toms.md) v2.1, [segregation of duties](../../../GDPR/technical-and-organisational-measures/segregation-of-duties.md) v2.0, [encryption, logging, backup](../../../GDPR/technical-and-organisational-measures/encryption-logging-backup-toms.md) v1.2 |
 | Controls | GDPR Art. 28(1), 28(2), 28(4), 30(2), 32(1); ISO/IEC 27001:2022 A.5.19, A.5.22, A.5.34; related SOC 2 VM-02 |
 
 ## Scenario

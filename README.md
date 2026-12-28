@@ -2,20 +2,20 @@
 
 [![PR Compliance Pipeline](https://github.com/Ayush-cloud06/Ayka-Secure-Technologies-GmbH/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/Ayush-cloud06/Ayka-Secure-Technologies-GmbH/actions/workflows/test.yml)
 
-Every pull request's Terraform plan is scanned by **Checkov, tfsec and custom OPA rules**. Findings are mapped to **38 controls** (ISO/IEC 27001:2022 Annex A references), a **fail-closed evaluator** decides **pass / approval required / fail**, and the run leaves a **checksummed evidence bundle** that the apply job verifies. `main` only accepts changes through that gate.
+Every pull request's Terraform plan is scanned by **Checkov, tfsec and custom OPA rules**. Findings are mapped to **38 internal controls**, which reference 16 ISO/IEC 27001:2022 Annex A controls and SOC 2 criteria. A **fail-closed evaluator** decides **pass / approval required / fail**, and the run leaves a **checksummed evidence bundle** that the apply job verifies. `main` only accepts changes through that gate.
 
 ## 1. What it shows
 
-The post-merge [PR Compliance Pipeline](https://github.com/Ayush-cloud06/Ayka-Secure-Technologies-GmbH/actions/workflows/test.yml) run #179 passed on `main` at commit `8c64347` on 2026-12-28. The simulated apply runs only on manual dispatch.
-
-The gate checks two workloads. The figures below are from a local run of the same chain at commit `bc11890` on 2026-11-10 ([REAL-INFRA-001](Governance/records/real/infra/REAL-INFRA-001-gate-run-all-roots.md), re-run for `ayka-portal` the same day). The earlier cited CI run on `main`, [run 37265256207](https://github.com/Ayush-cloud06/Ayka-Secure-Technologies-GmbH/actions/runs/37265256207) (commit `26d08f1`, 88 portal resources, 14 excepted), passed all five gate jobs, but the run as a whole **failed**: its `apply` job waited at the `manual-apply-approval` environment, nobody approved it, and GitHub failed it after 30 days, as in every push run on `main` from 2026-10-05 to 2026-11-12. Nothing was applied without approval; the gate held. Since then the simulated apply runs only when started by hand ([REAL-SOC2-001](Governance/records/real/soc2/REAL-SOC2-001-change-review-2026-10.md) F4 and addendum A1).
+The gate runs on every pull request and every push to `main`. The figures below are from [run 52216989944](https://github.com/Ayush-cloud06/Ayka-Secure-Technologies-GmbH/actions/runs/52216989944) on `main` (release `v1.0.0`, commit `aac30ef`, 2026-12-28), where every gate job passed. The reports and manifests of that run are kept in [`docs/sample-evidence/`](docs/sample-evidence/README.md), because GitHub deletes artifacts after 90 days.
 
 | Workload | What it is | Decision | Detail |
 |---|---|---|---|
 | [`ayka-portal`](Internal-IT/workloads/ayka-portal/) | Reference workload, 97 planned resources: VPC, ALB + WAF, ECS Fargate, Multi-AZ RDS, S3, KMS, AWS Backup with Vault Lock | **pass** | 6 LOW; 15 findings set aside by 14 entries in [`exceptions.yaml`](Internal-IT/engineering/policy-as-code/metadata/exceptions.yaml), each with a reason, owner and expiry |
 | [`control-validation-scenarios`](Internal-IT/workloads/control-validation-scenarios/) | Deliberately insecure: public S3, open SSH, IMDSv1, no encryption, open NACL, VPC without flow logs | **fail** (required) | 20 HIGH / 34 MEDIUM / 10 LOW raw, 7 / 25 / 9 as distinct issues; every control in [`expected-controls.txt`](Internal-IT/workloads/control-validation-scenarios/expected-controls.txt) must be reported by its named tools, or the build fails |
 
-The second row is the point: a gate that has never been shown to fail proves nothing. Any MEDIUM finding stops the run at a GitHub environment that needs a human reviewer; the evaluator tests cover that path.
+The second row is the point: a gate that has never been shown to fail proves nothing. Any MEDIUM finding stops the run at a GitHub environment that needs a human reviewer; the evaluator tests cover that path. It stops the run, not yet the merge: see Known limitations.
+
+Older push runs on `main` look worse than they were. In 14 of 20 October runs all five gate jobs passed and the run still ended red, because the simulated apply waited 30 days for an approval that never came. Nothing was applied, and the apply now runs only when started by hand ([REAL-SDLC-002](Governance/records/real/sdlc/REAL-SDLC-002-first-github-runs-and-apply-timeout.md), [REAL-SOC2-001](Governance/records/real/soc2/REAL-SOC2-001-change-review-2026-10.md) addendum A1).
 
 Each run's `compliance-evidence` artifact holds the plan, raw scanner output, `compliance-summary.json`, a Markdown report, `manifest.json` (commit, run, tool versions, SHA-256 of the mapping, exceptions, evaluator and every Rego file) and `artifacts.sha256` over all of it. One control is traced end to end, from risk to evidence, in [control-chain-s3-encryption.md](Governance/ISMS/04-controls-and-soa/control-chain-s3-encryption.md).
 
@@ -79,19 +79,19 @@ The ISMS and SOC 2 documents use a finer control vocabulary (Designed, Gated des
 | No cloud credentials in plan-only CI | ✅ Implemented | no OIDC or `id-token` anywhere in `.github/` |
 | Human approval before apply | ✅ Configured: `manual-apply-approval` and `medium-risk-approval` environments require the owner's review (solo repo, so self-review is allowed). The simulated apply runs only on a manual `workflow_dispatch` on `main`; push runs stop after the gate | GitHub environment settings, `test.yml` |
 | Branch protection with required checks | ✅ Configured: ruleset `protect-main` requires a PR and the five pipeline checks, and blocks force-push and deletion (0 approvals: a solo owner can't approve their own PR) | GitHub ruleset |
-| Terraform apply | 🎭 Simulated: the verified plan is not applied; the job prints `SIMULATED APPLY` | `run-apply.sh` |
+| Terraform apply | 🎭 Simulated: the verified plan is not applied; the job prints `SIMULATED APPLY`. Manual dispatch from `main` only | `run-apply.sh` |
 | Cost estimation | 🎭 Simulated: infracost isn't installed; the step says so and gates nothing | `run-cost-check.sh` |
 | Workload infrastructure | 🎭 Simulated: mock credentials, plan-only, never deployed (by design, see "Scope") | `ayka-portal/provider.tf` |
 | The company, ISMS, personnel, risk register | 🎭 Simulated case study; placeholders replaced by one [ISMS index](Governance/ISMS/README.md) | `Governance/`, `organization/` |
 | Operating records (approvals, access review, incident, restore tabletop, audit, management review) | 🎭 Simulated: bannered tabletop walk-throughs with fictional staff; none of it happened. Real records are kept apart | [`records/simulated/`](Governance/records/simulated/INDEX.md), [`records/real/`](Governance/records/real/README.md) |
-| Platform roots: AWS Organizations and SCPs, landing zone, evidence archive, IAM core (plan mode); remote state, Identity Center (source mode, no OPA) | 📐 Planned: gated design. CI jobs `Platform Gate` defined and run locally (all pass); not yet run on GitHub, not required checks, never deployed | [REAL-INFRA-001](Governance/records/real/infra/REAL-INFRA-001-gate-run-all-roots.md), `test.yml` |
+| Platform roots: AWS Organizations and SCPs, landing zone, evidence archive, IAM core (plan mode); remote state, Identity Center (source mode, no OPA) | 📐 Planned: gated design. CI jobs `Platform Gate` pass locally and on GitHub (first run 2026-11-12); not required checks, never deployed | [REAL-INFRA-001](Governance/records/real/infra/REAL-INFRA-001-gate-run-all-roots.md), [REAL-SDLC-002](Governance/records/real/sdlc/REAL-SDLC-002-first-github-runs-and-apply-timeout.md), `test.yml` |
 | Entra ID | 📐 Planned: validate-only in CI (`Platform Validate`); no scanner has rules for the `azuread` provider | `Internal-IT/platform/domains/identity/entra-id/` |
 | Region `eu-central-1` in all Terraform and the region SCP | 📐 Planned: source migrated and verified by grep and plan; nothing is deployed and no residency decision is recorded | [REAL-INFRA-003](Governance/records/real/infra/REAL-INFRA-003-region-migration-verification.md) |
 | Detection (GuardDuty, Security Hub, Config, EventBridge to `security-alerts`), AWS Backup with Vault Lock, evidence archive with Object Lock | 📐 Planned: gated design (scanned, never deployed); the archive has no upload step | landing zone `modules/detection/`, `ayka-portal/modules/backup/`, `platform/foundation/evidence-archive/` |
-| Security checks: gitleaks, actionlint, shellcheck, Bandit, pip-audit, CycloneDX SBOM | 📐 Planned: workflow defined, run locally only; not yet run on GitHub, not a required check | `security-checks.yml`, [REAL-SDLC-001](Governance/records/real/sdlc/REAL-SDLC-001-first-local-scan.md) |
+| Security checks: gitleaks, actionlint, shellcheck, Bandit, pip-audit, CycloneDX SBOM, weekly and on every change | ✅ Implemented (not a required check, so a red run does not block a merge): on GitHub since 2026-11-12, where Bandit rejected one real change before the fix passed. zizmor was added after that run and has run locally only | `security-checks.yml`, [REAL-SDLC-002](Governance/records/real/sdlc/REAL-SDLC-002-first-github-runs-and-apply-timeout.md) |
 | DSR tool (find, export, erase) and masking library | 📐 Planned: fixture-tested only (SQLite, synthetic data); no deployed data store | `Internal-IT/engineering/privacy/`, [REAL-PRIV-001](Governance/records/real/privacy/REAL-PRIV-001-dsr-tool-test-run.md) |
 | Restore test | 📐 Planned: `restore-test.sh local` verified a dump and restore on a local PostgreSQL container; the AWS mode has never run | [REAL-INFRA-002](Governance/records/real/infra/REAL-INFRA-002-restore-test-local-postgres.md) |
-| SOC 2 criteria per finding (control mapping and report) | 📐 Planned: in `control-mapping.yaml` and the report on this branch; not yet in a CI run on GitHub | `control-mapping.yaml`, `generate-report.py` |
+| SOC 2 criteria per finding (control mapping and report) | ✅ Implemented: in `control-mapping.yaml` and in the report of CI run 43207830165 | `control-mapping.yaml`, `generate-report.py`, [REAL-SDLC-002](Governance/records/real/sdlc/REAL-SDLC-002-first-github-runs-and-apply-timeout.md) |
 | Drift detection | 📐 Planned: a manual workflow exists and refuses to run without a remote backend | `drift-detection.yml` |
 | Governance ↔ evidence links (SoA) | 📐 Draft documentation: 93 Annex A rows, 0 Implemented, 7 Partial, 62 Simulated operation, 11 Gated design, 13 Designed | [SoA](Governance/ISMS/04-controls-and-soa/statement-of-applicability.md), [evidence index](Governance/ISMS/07-technical-evidence/control-evidence-index.md) |
 | Remote state and real sandbox apply | 📐 Planned | — |
@@ -122,7 +122,7 @@ Expected: `ayka-portal` → `pass` (LOW 6, 15 excepted); scenarios → `fail` (H
 ## 6. Known limitations
 
 - Nothing is deployed; the apply is simulated. Drift detection needs remote state, which doesn't exist yet.
-- The platform and security-check jobs are not required checks in `protect-main`, so a red one does not block a merge. Adding them is an owner action ([REAL-ISMS-001](Governance/records/real/isms/REAL-ISMS-001-owner-actions-open.md)).
+- The platform and security-check jobs are not required checks in `protect-main`, so a red one does not block a merge. Neither is the approval job, so a MEDIUM decision holds the simulated apply but not the merge (read from the configuration, not tested: [REAL-SDLC-002](Governance/records/real/sdlc/REAL-SDLC-002-first-github-runs-and-apply-timeout.md) section 5). The `Gate Summary` and `Security Summary` jobs exist so the ruleset can require two names; adding them is an owner action ([REAL-ISMS-001](Governance/records/real/isms/REAL-ISMS-001-owner-actions-open.md)).
 - OPA cannot judge an IAM policy whose JSON is unknown at plan time (it references a resource created in the same apply). Checkov is mapped to the same control.
 - The decision counts raw findings, so one problem reported by three tools counts three times there; the summary and report also give `distinct_findings` (one issue on one resource). tfsec only names a module, so its findings are matched to resources inside that module.
 - The checksum proves integrity between jobs, not authenticity.
@@ -137,13 +137,20 @@ Expected: `ayka-portal` → `pass` (LOW 6, 15 excepted); scenarios → `fail` (H
 | [`Internal-IT/engineering/ci-cd/scripts/`](Internal-IT/engineering/ci-cd/scripts/) | Scanner wrappers, evaluator, report generator, regression check, local chain |
 | [`Internal-IT/engineering/policy-as-code/`](Internal-IT/engineering/policy-as-code/) | Rego rules and tests, `control-mapping.yaml`, `exceptions.yaml` |
 | [`Internal-IT/workloads/`](Internal-IT/workloads/) | `ayka-portal` (should pass) and the insecure scenarios (must fail) |
-| [`tests/`](tests/) | Evaluator, wrapper and mapping tests |
-| [`Internal-IT/platform/`](Internal-IT/platform/) | Organization, landing zone (incl. detection), evidence archive, remote state, identity: scanned by the platform CI jobs (local run so far), never deployed |
-| [`Governance/`](Governance/), [`organization/`](organization/) | The simulated ISMS case study; [`Governance/ISMS/README.md`](Governance/ISMS/README.md) lists every document as Draft, Covered elsewhere, Simulated operation or Planned |
+| [`tests/`](tests/) | Evaluator, wrapper, mapping, governance-document and workflow-hardening tests |
+| [`Internal-IT/platform/`](Internal-IT/platform/) | Organization, landing zone (incl. detection), evidence archive, remote state, identity: scanned by the platform CI jobs (not required checks), never deployed |
+| [`Governance/`](Governance/README.md), [`organization/`](organization/) | The simulated ISMS case study ([start here](Governance/README.md): three documents to read first); [`Governance/ISMS/README.md`](Governance/ISMS/README.md) lists every document as Draft, Covered elsewhere, Simulated operation or Planned |
 | [`Governance/records/`](Governance/records/) | `real/`: things actually done (tool runs, tests, readings, open owner actions). `simulated/`: tabletop walk-throughs, bannered ([ADR-0006](Governance/ADR/0006-simulated-operating-records.md)) |
+| [`docs/sample-evidence/`](docs/sample-evidence/README.md) | Reports and manifests of one CI run: the portal passing and the insecure scenarios failing |
 | [`docs/restoration-history.md`](docs/restoration-history.md) | How the repository was restored in 2026: phases, Definition of Done, audit remediation |
 
 How the repository was restored in 2026, including the Definition of Done, is in [docs/restoration-history.md](docs/restoration-history.md).
+
+## About
+
+Built by [Ayush Kumar Yadav](https://github.com/Ayush-cloud06) ([ayushcloud.dev](https://www.ayushcloud.dev/)). I design the controls, write the requirements and tests, and review every change; AI coding agents help with the implementation. More in [How I build](https://github.com/Ayush-cloud06#how-i-build).
+
+Related: [Cloud Platform Control Plane](https://github.com/Ayush-cloud06/cloud-platform-control-plane) · [Cloud Policy Engine](https://github.com/Ayush-cloud06/Cloud-Policy-Engine) (before deploy) · [Cloud Security & Compliance Automation](https://github.com/Ayush-cloud06/cloud-security-compliance-automation) (at runtime) · [AWS Automated Remediation Guardrails](https://github.com/Ayush-cloud06/aws-automated-remediation-guardrails) (after a finding)
 
 ## License
 

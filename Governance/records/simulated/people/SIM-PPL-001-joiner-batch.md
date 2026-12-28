@@ -121,7 +121,7 @@ Entra groups are created from the identity source: department, security role, ti
 
 The five are the people holding Tier 0 or privileged administrator access in the identity source: EMP-001 and EMP-002 (Tier 0), EMP-003, EMP-013 and EMP-014 (privileged flag in the identity fixture and an admin account). The register marks only EMP-003 and EMP-013 as "Privileged Administrator". The register and the identity source do not agree on this (see Findings). Format follows [privileged access justification](../../../ISMS/04-controls-and-soa/privileged-access-justification.md) section 4.
 
-### EMP-001 Ayush Kumar Yadav
+### EMP-001 Stefan Krüger
 
 | Item | Entry |
 |---|---|

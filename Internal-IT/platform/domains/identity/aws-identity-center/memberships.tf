@@ -3,38 +3,38 @@ locals {
   group_memberships = {
 
     Tier0 = [
-      "emp-001@ayushgta175outlook.onmicrosoft.com",
-      "admin-emp-002@ayushgta175outlook.onmicrosoft.com"
+      "emp-001@ayka.example",
+      "admin-emp-002@ayka.example"
     ]
 
     Tier1 = [
-      "emp-001@ayushgta175outlook.onmicrosoft.com",
-      "emp-002@ayushgta175outlook.onmicrosoft.com",
-      "emp-003@ayushgta175outlook.onmicrosoft.com",
-      "emp-004@ayushgta175outlook.onmicrosoft.com",
-      "emp-013@ayushgta175outlook.onmicrosoft.com",
-      "emp-014@ayushgta175outlook.onmicrosoft.com"
+      "emp-001@ayka.example",
+      "emp-002@ayka.example",
+      "emp-003@ayka.example",
+      "emp-004@ayka.example",
+      "emp-013@ayka.example",
+      "emp-014@ayka.example"
     ]
 
     Tier2 = [
-      "emp-005@ayushgta175outlook.onmicrosoft.com",
-      "emp-006@ayushgta175outlook.onmicrosoft.com",
-      "emp-007@ayushgta175outlook.onmicrosoft.com",
-      "emp-008@ayushgta175outlook.onmicrosoft.com",
-      "emp-009@ayushgta175outlook.onmicrosoft.com",
-      "emp-010@ayushgta175outlook.onmicrosoft.com",
-      "emp-011@ayushgta175outlook.onmicrosoft.com",
-      "emp-012@ayushgta175outlook.onmicrosoft.com",
-      "emp-015@ayushgta175outlook.onmicrosoft.com",
-      "emp-016@ayushgta175outlook.onmicrosoft.com",
-      "emp-017@ayushgta175outlook.onmicrosoft.com",
-      "emp-018@ayushgta175outlook.onmicrosoft.com",
-      "emp-019@ayushgta175outlook.onmicrosoft.com",
-      "emp-020@ayushgta175outlook.onmicrosoft.com",
-      "emp-021@ayushgta175outlook.onmicrosoft.com",
-      "emp-022@ayushgta175outlook.onmicrosoft.com",
-      "emp-023@ayushgta175outlook.onmicrosoft.com",
-      "emp-024@ayushgta175outlook.onmicrosoft.com"
+      "emp-005@ayka.example",
+      "emp-006@ayka.example",
+      "emp-007@ayka.example",
+      "emp-008@ayka.example",
+      "emp-009@ayka.example",
+      "emp-010@ayka.example",
+      "emp-011@ayka.example",
+      "emp-012@ayka.example",
+      "emp-015@ayka.example",
+      "emp-016@ayka.example",
+      "emp-017@ayka.example",
+      "emp-018@ayka.example",
+      "emp-019@ayka.example",
+      "emp-020@ayka.example",
+      "emp-021@ayka.example",
+      "emp-022@ayka.example",
+      "emp-023@ayka.example",
+      "emp-024@ayka.example"
     ]
 
   }

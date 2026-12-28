@@ -17,6 +17,8 @@ Document status is separate from control status. The [SoA](04-controls-and-soa/s
 
 ## 2. Document register
 
+There is no `05` folder: its placeholder policies were replaced on 2026-09-28 by the single policy set in [`Governance/policies/`](../policies/) ([ADR-0002](../ADR/0002-policy-location.md)). The other folders kept their numbers.
+
 | Area | Document or record | Status | Owner role | Next review / trigger | Purpose | Evidence and remaining work |
 |---|---|---|---|---|---|---|
 | 00 Context and governance | [Scope](00-context-and-governance/scope.md) | Draft | CISO | Annual after approval; on relevant change | Clause 4.3: what the ISMS covers | Draft boundary; management approval pending. |

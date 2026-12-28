@@ -2,7 +2,7 @@ resource "azuread_user" "users" {
 
   for_each = local.normalized_personnel
 
-  user_principal_name = "${lower(each.key)}@ayushgta175outlook.onmicrosoft.com"
+  user_principal_name = "${lower(each.key)}@ayka.example"
   display_name        = each.value.display_name
   mail_nickname       = lower(each.key)
 
