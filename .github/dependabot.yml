@@ -20,4 +20,8 @@ updates:
       default-days: 7
     commit-message:
       prefix: "deps"
+    # Conflicts with the pinned Checkov (packaging<24). Remove when Checkov is raised.
+    ignore:
+      - dependency-name: pytest
+        versions: [">=9.2"]
     open-pull-requests-limit: 5
